@@ -451,9 +451,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .covered li::before { content: counter(c, decimal-leading-zero); font-family: var(--mono-stack); font-size: 12px; color: var(--t3); padding-top: 4px; }
 /* Each topic with one line on what it is; a tap opens what we got from it and how (data/covered-notes.ts). */
 .covered li.has-note { display: block; padding: 0; }
-.covered li.has-note::before { position: absolute; margin-top: 24px; }
+.covered li.has-note::before { position: absolute; margin-top: 20px; }
 .covered li.has-note { position: relative; }
-.cv-row, .cv summary { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 24px; column-gap: 32px; padding: 20px 0 20px 48px; }
+.cv summary { display: grid; grid-template-columns: minmax(0, 1fr) 24px; column-gap: 24px; align-items: center; padding: 16px 0 16px 48px; }
 .cv summary { cursor: pointer; list-style: none; transition: background-color 160ms var(--ease); }
 .cv summary::-webkit-details-marker { display: none; }
 .cv summary:hover { background: rgba(255, 255, 255, 0.02); }
@@ -466,19 +466,18 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .cv-more::after { rotate: 90deg; }
 .cv[open] .cv-more::after { rotate: 0deg; }
 .cv[open] .cv-more { border-color: var(--accent); }
-.cv-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px 32px; margin: 0 0 20px 48px; padding: 16px 20px; border-left: 2px solid var(--accent); background: var(--s2); border-radius: 0 10px 10px 0; animation: cv-open 260ms var(--ease); }
+.cv-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 16px 32px; margin: 0 0 20px 48px; padding: 16px 20px; border-left: 2px solid var(--accent); background: var(--s2); border-radius: 0 10px 10px 0; animation: cv-open 260ms var(--ease); }
 .prose .covered .cv-body p, .sheet-grid > .prose .covered .cv-body p { margin: 0 0 6px; font-size: 11px; line-height: 1.4; color: var(--t3); text-transform: uppercase; }
 .covered .cv-body ul { margin: 0; padding: 0; list-style: none; }
+.prose .covered .cv-body .cv-about, .sheet-grid > .prose .covered .cv-body .cv-about { grid-column: 1 / -1; margin: 0; font-size: 16px; line-height: 1.55; color: var(--t1); text-transform: none; }
 .covered .cv-body li { counter-increment: none; display: block; position: relative; padding: 3px 0 3px 16px; border: 0; color: var(--t1); font-size: 15px; line-height: 1.5; }
 .covered .cv-body li::before { content: ""; position: absolute; left: 0; top: 0.95em; width: 8px; height: 1px; padding: 0; background: var(--accent); }
 @keyframes cv-open { from { opacity: 0; translate: 0 -4px; } }
 @media (prefers-reduced-motion: reduce) { .cv-body { animation: none; } }
 @media (max-width: 860px) {
   .covered li.has-note::before { margin-top: 20px; }
-  .cv-row, .cv summary { grid-template-columns: minmax(0, 1fr) 24px; row-gap: 6px; column-gap: 12px; padding-left: 32px; }
-  .cv-row .cv-n, .cv summary .cv-n { grid-column: 1; }
-  .cv summary .cv-more { grid-column: 2; grid-row: 1; }
-  .cv-body { margin-left: 32px; padding: 14px 16px; }
+  .cv summary { column-gap: 12px; padding-left: 32px; }
+  .cv-body { grid-template-columns: minmax(0, 1fr); margin-left: 32px; padding: 14px 16px; }
 }
 
 /* "In our words" uses the full width: one column per group, wrapping when there are many. */

@@ -280,39 +280,29 @@ export function Chapter({ week, next, titleAs = "h2", project }: Props) {
                   {week.covered.map((c) => {
                     const n = coveredNotes[c];
                     if (!n) return <li key={c}>{c}</li>;
-                    const more = !!(n.got?.length || n.how?.length);
-                    const head = (
-                      <>
-                        <span className="cv-t">{c}</span>
-                        <span className="cv-n">{n.about}</span>
-                      </>
-                    );
                     return (
                       <li key={c} className="has-note">
-                        {more ? (
-                          <details className="cv">
-                            <summary>
-                              {head}
-                              <span className="cv-more mono" aria-hidden="true" />
-                            </summary>
-                            <div className="cv-body">
-                              {n.got?.length ? (
-                                <div>
-                                  <p className="mono">What we got</p>
-                                  <ul>{n.got.map((g) => <li key={g}>{g}</li>)}</ul>
-                                </div>
-                              ) : null}
-                              {n.how?.length ? (
-                                <div>
-                                  <p className="mono">How</p>
-                                  <ul>{n.how.map((h) => <li key={h}>{h}</li>)}</ul>
-                                </div>
-                              ) : null}
-                            </div>
-                          </details>
-                        ) : (
-                          <div className="cv-row">{head}</div>
-                        )}
+                        <details className="cv">
+                          <summary>
+                            <span className="cv-t">{c}</span>
+                            <span className="cv-more" aria-hidden="true" />
+                          </summary>
+                          <div className="cv-body">
+                            <p className="cv-about">{n.about}</p>
+                            {n.got?.length ? (
+                              <div>
+                                <p className="mono">What we got</p>
+                                <ul>{n.got.map((g) => <li key={g}>{g}</li>)}</ul>
+                              </div>
+                            ) : null}
+                            {n.how?.length ? (
+                              <div>
+                                <p className="mono">How</p>
+                                <ul>{n.how.map((h) => <li key={h}>{h}</li>)}</ul>
+                              </div>
+                            ) : null}
+                          </div>
+                        </details>
                       </li>
                     );
                   })}
