@@ -44,10 +44,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     title: w.heading,
     date: w.dateLabel ?? "",
     colour: weekColour(w.id),
+    photo: w.photos[0]?.src,
+    upcoming: w.upcoming,
   }));
 
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable} ${hand.variable} ${thai.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${hand.variable} ${thai.variable}`}>
       <body>
         <a href="#main" className="skip">
           Skip to content

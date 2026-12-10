@@ -117,7 +117,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* all-weeks menu */
 .menu {
-  position: fixed; inset: 0; z-index: 49; background: rgba(0, 0, 0, 0.94);
+  position: fixed; inset: 0; z-index: 49; background: #050505;
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
   padding: calc(var(--hdr) + 24px) var(--pad) 32px; overflow-y: auto;
   opacity: 0; visibility: hidden; transition: opacity 220ms var(--ease), visibility 220ms;
@@ -133,8 +133,43 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .menu.open .menu-weeks a, .menu.open .menu-more a { transform: none; opacity: 1; }
 .menu-weeks a:hover, .menu-more a:hover { background: var(--s2); }
 .menu-weeks a[aria-current="true"] .menu-title { color: var(--accent); }
+/* Each week with its first photo, the week number on top, and its colour as a strip on the left. */
+.menu-weeks a { grid-template-columns: 72px minmax(0, 1fr); gap: 16px; min-height: 0; padding: 10px 8px 10px 0; border-radius: 0; }
+.menu-thumb { position: relative; width: 72px; height: 54px; overflow: hidden; border-radius: 8px; background: var(--s2); border-left: 3px solid var(--wk); }
+.menu-thumb img { object-fit: cover; filter: grayscale(1) brightness(0.55); transition: filter 300ms var(--ease), transform 500ms var(--ease); }
+.menu-thumb .mono { position: absolute; left: 8px; bottom: 5px; font-size: 12px; color: #fff; }
+.menu-weeks a:hover .menu-thumb img, .menu-weeks a:focus-visible .menu-thumb img, .menu-weeks a[aria-current="true"] .menu-thumb img { filter: none; transform: scale(1.06); }
+.menu-text { display: grid; gap: 4px; min-width: 0; }
+.menu-date { font-size: 11px; }
+.menu-date b { font-weight: 400; color: var(--accent); }
+.menu-weeks a[aria-current="true"] { background: var(--s2); }
 .menu-title { font-size: 16px; font-weight: 500; }
 .menu-more a { grid-template-columns: 1fr auto; }
+
+/* ───────── intro (components/hero/intro.tsx): once per visit, on the home page ───────── */
+.intro { position: fixed; inset: 0; z-index: 100; display: grid; cursor: pointer; --p: 0; }
+.intro-seen .intro { display: none; }
+.intro-half { position: absolute; left: 0; right: 0; height: 50.5%; background: #000; transition: translate 1000ms cubic-bezier(0.76, 0, 0.24, 1); }
+.intro-top { top: 0; }
+.intro-bottom { bottom: 0; }
+.intro-top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--accent); transform-origin: left; scale: var(--p) 1; }
+.intro-in {
+  position: relative; display: grid; grid-template-rows: auto 1fr auto auto; gap: 24px; width: var(--wrap); margin-inline: auto;
+  padding: clamp(28px, 6vh, 56px) 0; transition: opacity 400ms var(--ease), translate 600ms var(--ease);
+}
+.intro-kick { margin: 0; font-size: 12px; color: var(--t3); }
+.intro-count { align-self: end; display: flex; align-items: baseline; gap: 16px; margin: 0; }
+.intro-num { font-weight: 500; font-size: clamp(120px, 26vw, 360px); line-height: 0.8; letter-spacing: -0.06em; color: var(--t1); font-variant-numeric: tabular-nums; }
+.intro-of { font-size: 13px; color: var(--t3); }
+.intro-ticks { display: grid; grid-template-columns: repeat(15, 1fr); gap: 6px; }
+.intro-ticks i { height: 2px; background: var(--hair-2); transition: background-color 200ms var(--ease); }
+.intro-ticks i { background: color-mix(in srgb, var(--accent) calc(clamp(0, (var(--p) - var(--i)) * 15, 1) * 100%), rgba(255, 255, 255, 0.14)); }
+.intro-foot { display: flex; justify-content: space-between; gap: 16px; font-size: 11px; color: var(--t3); }
+.intro.is-out { pointer-events: none; }
+.intro.is-out .intro-in { opacity: 0; translate: 0 -24px; }
+.intro.is-out .intro-top { translate: 0 -100%; transition-delay: 250ms; }
+.intro.is-out .intro-bottom { translate: 0 100%; transition-delay: 250ms; }
+@media (max-width: 560px) { .intro-count { flex-direction: column; align-items: flex-start; gap: 8px; } .intro-foot { flex-direction: column; gap: 4px; } }
 
 /* ───────── hero ───────── */
 .hero { position: relative; height: 100svh; min-height: 640px; overflow: hidden; background: #000; isolation: isolate; }

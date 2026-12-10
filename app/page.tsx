@@ -1,6 +1,8 @@
 import { getJournalWeeks } from "@/lib/journal";
 import { getProjects } from "@/lib/projects";
 import { Hero } from "@/components/hero/hero";
+import { Intro } from "@/components/hero/intro";
+import { introScript } from "@/lib/intro-script";
 import { CourseSection } from "@/components/sections/course";
 import { ScheduleSection } from "@/components/sections/schedule";
 import { ProjectsSection } from "@/components/sections/projects";
@@ -16,6 +18,11 @@ export default function Home() {
 
   return (
     <>
+      <script dangerouslySetInnerHTML={{ __html: introScript }} />
+      <noscript>
+        <style>{".intro{display:none}"}</style>
+      </noscript>
+      <Intro />
       <Hero weeks={weeks} />
       <CourseSection />
       <ScheduleSection weeks={weeks} />

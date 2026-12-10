@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-export type NavWeek = { n: number; slug: string; title: string; date: string; colour: string };
+export type NavWeek = { n: number; slug: string; title: string; date: string; colour: string; photo?: string; upcoming?: boolean };
 
 const MORE = [
   { href: "/#course", label: "The course" },
@@ -66,7 +67,10 @@ export function SiteHeader({ weeks }: { weeks: NavWeek[] }) {
     };
     document.addEventListener("keydown", onKey);
     document.documentElement.style.overflow = "hidden";
-    menu.current?.querySelector<HTMLAnchorElement>("a")?.focus();
+    // Start at the week being read, so it is in view on a phone.
+    const here = menu.current?.querySelector<HTMLAnchorElement>('.menu-weeks a[aria-current="true"]');
+    (here ?? menu.current?.querySelector<HTMLAnchorElement>("a"))?.focus({ preventScroll: true });
+    here?.scrollIntoView({ block: "center" });
     return () => {
       document.removeEventListener("keydown", onKey);
       document.documentElement.style.overflow = "";
@@ -137,10 +141,17 @@ export function SiteHeader({ weeks }: { weeks: NavWeek[] }) {
                   aria-current={w.n === week ? "true" : undefined}
                   style={{ transitionDelay: open ? `${Math.min(i, 12) * 20}ms` : "0ms" }}
                 >
-                  <span className="swatch" style={{ ["--wk" as string]: w.colour }} />
-                  <span className="mono muted num">{pad(w.n)}</span>
-                  <span className="menu-title">{w.title}</span>
-                  <span className="mono muted">{w.date}</span>
+                  <span className="menu-thumb" style={{ ["--wk" as string]: w.colour }}>
+                    {w.photo ? <Image src={w.photo} alt="" fill sizes="72px" quality={60} /> : null}
+                    <span className="mono">{pad(w.n)}</span>
+                  </span>
+                  <span className="menu-text">
+                    <span className="menu-title">{w.title}</span>
+                    <span className="mono muted menu-date">
+                      {w.date}
+                      {w.n === week ? <b> · You&rsquo;re here</b> : w.upcoming ? " · Coming up" : ""}
+                    </span>
+                  </span>
                 </a>
               ))}
             </div>
