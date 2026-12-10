@@ -34,6 +34,7 @@ function withOwn(p: Project): Project {
     videos: own.videos.length ? own.videos : p.videos,
     links: own.links.length ? own.links : p.links,
     live: own.live ?? p.live,
+    result: own.result ?? p.result,
   };
 }
 

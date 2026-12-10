@@ -6,9 +6,14 @@ import { resolveImage } from "@/lib/images";
 import { weekColour } from "@/content/week-colours";
 import { WeekDrawing } from "@/components/drawings";
 
-/** Which week's drawing stands in for a project until it has a cover photo. */
-const DRAWING: Record<string, number> = { "first-project": 8, "final-project": 16 };
+/** Each project's week: its colour on the schedule, and its drawing until it has a photo. */
+const WEEK: Record<string, number> = { "first-project": 8, "final-project": 13 };
+/** A shorter name for a card, where the course's title is long. */
+const SHORT: Record<string, string> = { "first-project": "Gemstone Color Sorting Robots" };
+/** Which part of the cover photo stays in view (the robot sits in the top half of its photo). */
+const FOCUS: Record<string, string> = { "first-project": "50% 18%" };
 
+/** The two projects as two big cards: a photo filling each one, its name and its headline result. */
 export function ProjectsSection({ projects }: { projects: Project[] }) {
   return (
     <section className="section" id="projects" aria-labelledby="projects-h">
@@ -20,44 +25,44 @@ export function ProjectsSection({ projects }: { projects: Project[] }) {
               A robot before the midterm, a project of our own after it
             </h2>
           </div>
-          <p className="lede">Half of the grade comes from these two team projects. The briefs below are from the course documents.</p>
+          <p className="lede">Half of the grade comes from these two team projects. Open one for the brief from the course documents and our write-up.</p>
         </div>
 
         <div className="proj-grid">
           {projects.map((p) => {
-            const cover = resolveImage(p.cover, `/images/projects/${p.slug}/cover`).src;
-            const week = DRAWING[p.slug];
+            const photo = resolveImage(p.cover, `/images/projects/${p.slug}/cover`).src;
+            const week = WEEK[p.slug] ?? 8;
+            const r = p.result;
             return (
               <Link key={p.slug} href={`/projects/${p.slug}`} className="proj" style={{ "--wk": weekColour(week) } as CSSProperties}>
-                <div className={`proj-visual${cover ? "" : " draw-still"}`}>
-                  {cover ? <Image src={cover} alt="" fill sizes="(max-width: 860px) 100vw, 60vw" /> : <WeekDrawing week={week} />}
+                <div className={`proj-visual${photo ? "" : " draw-still"}`}>
+                  {photo ? (
+                    <Image src={photo} alt="" fill sizes="(max-width: 860px) 100vw, 50vw" style={{ objectPosition: FOCUS[p.slug] ?? "50% 50%" }} />
+                  ) : (
+                    <WeekDrawing week={week} />
+                  )}
                 </div>
                 <div className="proj-body">
-                  <p className="mono muted" style={{ margin: 0 }}>
-                    {p.kicker}
+                  <p className="proj-kick mono">
+                    <span className="swatch" />
+                    {[p.kicker.split(" · ")[0], p.weeks, p.weight.split(" (")[0]].join(" · ")}
                   </p>
-                  <h3 className="h3">{p.ourTitle || p.title}</h3>
-                  {p.brief[0] && <p style={{ margin: 0, color: "var(--t2)", fontSize: 15 }}>{p.brief[0]}</p>}
-                  <dl className="proj-facts">
-                    <div>
-                      <dt className="mono">When</dt>
-                      <dd>{p.weeks}</dd>
+                  <h3 className="proj-title">{p.ourTitle || SHORT[p.slug] || p.title}</h3>
+                  {r && (
+                    <div className="proj-result">
+                      <p className="mono">{r.label}</p>
+                      <p className="proj-fig num">
+                        {/^\d+$/.test(r.value) ? <span data-count={r.value}>{r.value}</span> : r.value}
+                        {r.of && <small>{r.of}</small>}
+                      </p>
+                      <p className="proj-note">{r.note}</p>
                     </div>
-                    <div>
-                      <dt className="mono">Team</dt>
-                      <dd>{p.team}</dd>
-                    </div>
-                    <div>
-                      <dt className="mono">Weight</dt>
-                      <dd>{p.weight.split(" (")[0]}</dd>
-                    </div>
-                    <div>
-                      <dt className="mono">Due</dt>
-                      <dd>{p.due}</dd>
-                    </div>
-                  </dl>
-                  <span className="proj-go arrow-link">
-                    Read the brief <span aria-hidden="true">→</span>
+                  )}
+                  <span className="proj-go">
+                    Read the brief
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
                   </span>
                 </div>
               </Link>

@@ -34,7 +34,8 @@ export function ReflectionSection() {
   );
 }
 
-/** Team D01: names, student IDs and portraits. */
+/** Team D01: names, student IDs, what each of us owned in ResearchPilot, and portraits in black and
+ *  white that turn to colour on hover (or a tap, on phones: see components/motion/page-motion.tsx). */
 export function TeamSection() {
   const members = site.team.members.map((m, i) => ({
     ...m,
@@ -53,7 +54,7 @@ export function TeamSection() {
               {site.groupName}
             </h2>
           </div>
-          <p className="lede">The {list.length} of us who wrote this viewbook.</p>
+          <p className="lede">The {list.length} of us who wrote this viewbook and built ResearchPilot, each owning one part of it.</p>
         </div>
         <div className="team">
           {list.map((m, i) => (
@@ -73,6 +74,12 @@ export function TeamSection() {
                 <>
                   <h3>{m.name}</h3>
                   {m.detail && <p className="mono">{m.detail}</p>}
+                  {m.role && (
+                    <p className="member-role">
+                      <span className="mono">ResearchPilot</span>
+                      {m.role}
+                    </p>
+                  )}
                 </>
               ) : (
                 <p className="slot-path" style={{ marginTop: 16 }}>

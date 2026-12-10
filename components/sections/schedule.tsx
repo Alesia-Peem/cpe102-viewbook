@@ -1,7 +1,9 @@
+import Image from "next/image";
 import type { CSSProperties } from "react";
 import type { JournalWeek } from "@/types/journal";
 import { weekColour } from "@/content/week-colours";
 import { SemesterTimeline } from "@/components/sections/timeline";
+import { SchedulePeek } from "@/components/sections/schedule-peek";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -11,7 +13,8 @@ const PHASES = [
   { from: 10, to: 15, title: "The Class Project", note: "Weeks 10–15 · the Final Project" },
 ];
 
-/** The official class schedule, re-set as a table: each row opens that week's chapter. */
+/** The official class schedule, re-set as a table: each row opens that week's chapter.
+ *  With a mouse, pointing at a row shows that week's first photo floating beside the pointer. */
 export function ScheduleSection({ weeks }: { weeks: JournalWeek[] }) {
   return (
     <section className="section" id="schedule" aria-labelledby="schedule-h">
@@ -52,12 +55,18 @@ export function ScheduleSection({ weeks }: { weeks: JournalWeek[] }) {
                     </span>
                     <span className="sched-cell sched-inst">{w.instructor ?? w.guest ?? ""}</span>
                     <span className="sched-cell sched-due">{w.deliverable ?? ""}</span>
+                    {w.photos[0] && (
+                      <span className="sched-peek" aria-hidden="true">
+                        <Image src={w.photos[0].src} alt="" fill sizes="300px" quality={70} />
+                      </span>
+                    )}
                   </a>
                 ))}
               {ph.from === 9 && <div className="sched-break mono">Midterm exam period</div>}
             </div>
           ))}
         </div>
+        <SchedulePeek />
       </div>
     </section>
   );

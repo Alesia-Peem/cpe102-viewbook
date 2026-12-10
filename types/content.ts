@@ -78,6 +78,8 @@ export type TeamMember = {
   name?: string;
   /** Optional second line: role, student ID, etc. */
   detail?: string;
+  /** What this person owned in the final project, e.g. "AI features". */
+  role?: string;
   photo?: ImageRef;
   link?: LinkRef;
 };
@@ -121,6 +123,20 @@ export type ProjectEntry = {
   links: LinkRef[];
   /** Optional: your app, running live inside the project page. */
   live?: LiveApp;
+  /** Optional: the headline result on the project's card on the home page. */
+  result?: ProjectResult;
+};
+
+/** A project's headline result, e.g. a grade or the tasks done. A whole-number value counts up. */
+export type ProjectResult = {
+  /** Small label above the figure, e.g. "Result". */
+  label: string;
+  /** The big figure, e.g. "A" or "18". */
+  value: string;
+  /** Set smaller after the figure, e.g. "/ 18". */
+  of?: string;
+  /** One line beside it. */
+  note: string;
 };
 
 /** Everything you write about the project outside the weekly journal (data/project.ts). */
@@ -129,7 +145,7 @@ export type ProjectContent = {
   heroPhoto: string;
   about: { paragraphs: string[]; photo: string };
   reflection: { paragraphs: string[] };
-  team: Array<{ name: string; detail: string; photo: string }>;
+  team: Array<{ name: string; detail: string; photo: string; role?: string }>;
   firstProject: ProjectEntry;
   finalProject: ProjectEntry;
 };
@@ -163,6 +179,7 @@ export type ProjectFrontmatter = {
   videos?: VideoRef[];
   links?: LinkRef[];
   live?: LiveApp;
+  result?: ProjectResult;
 };
 
 export type Project = ProjectFrontmatter & {

@@ -7,6 +7,8 @@ import { weekColour } from "@/content/week-colours";
 import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
 import { PageMotion } from "@/components/motion/page-motion";
+import { Cursor } from "@/components/motion/cursor";
+import { PhotoViewer } from "@/components/chapter/photo-viewer";
 
 // Fonts are downloaded at build time and served from this site (no request to Google at runtime).
 const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
@@ -25,7 +27,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.siteUrl),
   title: { default: siteTitle, template: `%s · ${site.courseCode} Viewbook` },
   description,
+  // The preview picture is app/opengraph-image.jpg (Next.js adds it to every page).
   openGraph: { title: siteTitle, description, url: "/", siteName: siteTitle, type: "website" },
+  twitter: { card: "summary_large_image", title: siteTitle, description },
 };
 
 export const viewport: Viewport = {
@@ -52,6 +56,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <SiteFooter weeks={weeks} />
         <PageMotion />
+        <PhotoViewer />
+        <Cursor />
       </body>
     </html>
   );

@@ -28,7 +28,7 @@ export const site: SiteContent = {
 
   team: {
     title: "Team members",
-    members: own.team.map((m) => ({ name: m.name, detail: m.detail, photo: { src: m.photo } })),
+    members: own.team.map((m) => ({ name: m.name, detail: m.detail, role: m.role, photo: { src: m.photo } })),
   },
 
   // The public address. On Vercel it is filled in automatically from the production domain;

@@ -51,12 +51,13 @@ export const projectContent: ProjectContent = {
     ],
   },
 
-  /** Team D01. Add or remove members. Empty photo → public/images/team/member-1.jpg, member-2.jpg … */
+  /** Team D01. Add or remove members. Empty photo → public/images/team/member-1.jpg, member-2.jpg …
+   *  role: the area each of us owned in ResearchPilot (from the final project write-up below). */
   team: [
-    { name: "Chanavee Pimprong", detail: "Top · 69070503412", photo: "/images/team/chanavee.jpg" },
-    { name: "Purinat Yothinwat", detail: "Peem · 69070503437", photo: "/images/team/purinat-2.jpg" },
-    { name: "Sirapob Techatipagorn", detail: "Geetong · 69070503449", photo: "/images/team/sirapob.jpg" },
-    { name: "Arkkarawin Rujiprach", detail: "Z · 69070503454", photo: "/images/team/arkkarawin.jpg" },
+    { name: "Chanavee Pimprong", detail: "Top · 69070503412", role: "AI features", photo: "/images/team/chanavee.jpg" },
+    { name: "Purinat Yothinwat", detail: "Peem · 69070503437", role: "Tasks", photo: "/images/team/purinat-2.jpg" },
+    { name: "Sirapob Techatipagorn", detail: "Geetong · 69070503449", role: "Accounts", photo: "/images/team/sirapob.jpg" },
+    { name: "Arkkarawin Rujiprach", detail: "Z · 69070503454", role: "Database and core", photo: "/images/team/arkkarawin.jpg" },
   ],
 
   /** The First Project — the gemstone colour sorting robot (weeks 1–8). Photos: public/images/projects/first-project/ */
@@ -80,6 +81,8 @@ Sections C and D competed on 2 October: three five-minute rounds (manual, autono
       "/images/weeks/week-08/16-floor-test.jpg",
     ],
     captions: ["Wiring the base: ESP32, servos and wheels", "The finished robot", "A floor test on paper colour areas"],
+    /** On the project's card on the home page (the grades are in data/weeks.ts → week 8). */
+    result: { label: "Result", value: "A", note: "Orange D's grade for the robot. Gray D got a B+." },
   },
 
   /** The Final Project (Week 9 – 14 December). Facts from our progress presentation deck (20 Nov 2026). */
@@ -106,6 +109,8 @@ Each of us owned one area: Z (Arkkarawin) the database and core, Top (Chanavee) 
       "The survey: 16 of 20 students use three or more apps for one project",
       "The five modules: A to D done, scholarships in Phase 3",
     ],
+    /** On the project's card on the home page. */
+    result: { label: "Progress", value: "18", of: "/ 18", note: "Tasks done, as of 10 December" },
     // The test version the team deployed (sign up or log in with Google). The GitHub repo is private, so no link.
     links: [{ label: "Try ResearchPilot, test version", href: "https://researchpilot-product-test.ruijtech59.workers.dev/" }],
     live: {

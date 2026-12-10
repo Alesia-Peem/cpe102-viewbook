@@ -36,11 +36,37 @@ export function SiteFooter({ weeks }: { weeks: NavWeek[] }) {
             </div>
           ))}
         </div>
-        <div className="foot-base mono">
-          <span>{site.groupName} · KMUTT CPE</span>
-          <span>Lab room {course.labRoom}</span>
+      </div>
+      {/* The ending: a huge CPE102 outline that fills in, bottom up, as you reach it
+          (components/motion/page-motion.tsx sets --fill). */}
+      <div className="foot-mark" aria-hidden="true">
+        <FootMark className="foot-out" />
+        <div className="foot-fill">
+          <FootMark />
         </div>
+        <i className="foot-scan" />
+      </div>
+      <div className="wrap foot-base mono">
+        <span>{site.groupName} · KMUTT CPE</span>
+        <span>Lab room {course.labRoom}</span>
+        <a href="#top" className="foot-top">
+          Back to top
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+            <path d="M12 19V5M6 11l6-6 6 6" />
+          </svg>
+        </a>
       </div>
     </footer>
+  );
+}
+
+/** "CPE102", stretched to exactly the width of its box. */
+function FootMark({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 1000 200">
+      <text x="0" y="196" textLength="1000" lengthAdjust="spacing">
+        CPE102
+      </text>
+    </svg>
   );
 }

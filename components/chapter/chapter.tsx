@@ -21,6 +21,8 @@ const nameOf = (src: string) => {
   const n = (src.split("/").pop() ?? "").replace(/\.[a-z]+$/i, "").replace(/^\d+[-_]?/, "").replace(/[-_]+/g, " ").trim();
   return n.charAt(0).toUpperCase() + n.slice(1);
 };
+/** What the photo viewer (components/chapter/photo-viewer.tsx) needs to open a photo large. */
+const zoom = (p: JournalPhoto) => ({ "data-zoom": p.src, "data-w": p.width, "data-h": p.height, "data-alt": p.alt, "data-cap": p.caption });
 const paragraphs = (text: string) =>
   text
     .split(/\n\s*\n/)
@@ -425,9 +427,9 @@ function Figure({ photos, week, n, beside }: { photos: JournalPhoto[]; week: Jou
       <div className="dwg-frame">
         <div className="dwg-row" style={{ aspectRatio: `${sum} / 1` }}>
           {photos.map((p, i) => (
-            <div key={p.src} className="dwg-cell" style={{ flex: `${ratios[i]} 1 0`, "--c": i } as CSSProperties}>
+            <button key={p.src} type="button" className="dwg-cell" style={{ flex: `${ratios[i]} 1 0`, "--c": i } as CSSProperties} aria-label={`Open photo: ${p.alt}`} {...zoom(p)}>
               <Image src={p.src} alt={p.alt} fill sizes={`(max-width: 900px) ${Math.round((100 * ratios[i]) / sum)}vw, ${Math.round((880 * ratios[i]) / sum)}px`} />
-            </div>
+            </button>
           ))}
         </div>
       </div>
@@ -458,9 +460,9 @@ function Print({ photo, week, n, beside }: { photo: JournalPhoto; week: JournalW
   return (
     <figure className={`fig fig-print ${beside ? "is-beside" : left ? "is-left" : "is-right"}`} style={{ "--w": `${w + 28}px`, "--rot": `${left ? -2 : 2.4}deg` } as CSSProperties}>
       <span className="print-tape" aria-hidden="true" />
-      <div className="print-img" style={{ aspectRatio: `${photo.width} / ${photo.height}` }}>
+      <button type="button" className="print-img" style={{ aspectRatio: `${photo.width} / ${photo.height}` }} aria-label={`Open photo: ${photo.alt}`} {...zoom(photo)}>
         <Image src={photo.src} alt={photo.alt} fill sizes={`(max-width: 700px) 90vw, ${w}px`} />
-      </div>
+      </button>
       <figcaption className="print-cap">{photo.caption || `${nameOf(photo.src)}, ${week.label.toLowerCase()}`}</figcaption>
     </figure>
   );

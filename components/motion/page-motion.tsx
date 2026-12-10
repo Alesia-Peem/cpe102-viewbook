@@ -9,6 +9,8 @@ import { useEffect } from "react";
  *  • week drawings start drawing when they come into view
  *  • figures count up and bars grow once, when first seen
  *  • tells the header which week is being read (event "viewbook:week")
+ *  • fills the huge CPE102 at the end of the page as it comes into view (--fill on .foot-mark)
+ *  • a tap on a team portrait turns it to colour (hover does it with a mouse)
  * Everything is CSS-driven; under "reduce motion" only the current-week tracking runs.
  */
 export function PageMotion() {
@@ -40,6 +42,7 @@ export function PageMotion() {
     });
 
     const chapters = Array.from(document.querySelectorAll<HTMLElement>(".chapter"));
+    const mark = document.querySelector<HTMLElement>(".foot-mark");
     let current = -1;
     let frame = 0;
     const update = () => {
@@ -57,6 +60,14 @@ export function PageMotion() {
         inner.style.transform = `scale(${(1 - 0.07 * q).toFixed(4)}) translateY(${(-3 * q).toFixed(2)}%)`;
         inner.style.opacity = (1 - 0.65 * q).toFixed(3);
       }
+      // The ending fills from its first pixel in view to the very bottom of the page.
+      if (mark && !reduce) {
+        const r = mark.getBoundingClientRect();
+        if (r.top < vh) {
+          const below = document.documentElement.scrollHeight - (window.scrollY + r.bottom);
+          mark.style.setProperty("--fill", clamp((vh - r.top) / Math.max(1, r.height + below)).toFixed(3));
+        } else mark.style.setProperty("--fill", "0");
+      }
       if (now !== current) {
         current = now;
         window.dispatchEvent(new CustomEvent("viewbook:week", { detail: now }));
@@ -65,15 +76,21 @@ export function PageMotion() {
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
+    const tap = (e: MouseEvent) => {
+      const photo = (e.target as Element | null)?.closest?.(".member-photo");
+      photo?.closest(".member")?.classList.toggle("is-on");
+    };
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+    document.addEventListener("click", tap);
 
     return () => {
       io.disconnect();
       if (frame) cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      document.removeEventListener("click", tap);
       window.dispatchEvent(new CustomEvent("viewbook:week", { detail: 0 }));
     };
   }, [pathname]);
