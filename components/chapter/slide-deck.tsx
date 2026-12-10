@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type KeyboardEvent } from "react";
+import { type CSSProperties, useRef, useState, type KeyboardEvent } from "react";
 import type { JournalDeck } from "@/types/journal";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -70,7 +70,7 @@ export function SlideDeck({ id, deck }: { id: string; deck: JournalDeck }) {
   };
 
   return (
-    <div className="wrap deck" id={id}>
+    <div className="wrap deck" id={id} style={{ "--deck-ar": `${deck.slides[0]?.width ?? 16} / ${deck.slides[0]?.height ?? 9}` } as CSSProperties}>
       <div className="strip-head deck-head">
         <div>
           <p className="mono muted" style={{ margin: 0 }}>

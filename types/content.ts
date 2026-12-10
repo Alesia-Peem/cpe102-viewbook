@@ -13,6 +13,13 @@ export type ImageRef = {
   caption?: string;
 };
 
+/** The team's app, shown live in a browser window on the project page. */
+export type LiveApp = {
+  url: string;
+  title: string;
+  note?: string;
+};
+
 export type LinkRef = {
   label: string;
   href: string;
@@ -112,6 +119,8 @@ export type ProjectEntry = {
   captions: string[];
   videos: VideoRef[];
   links: LinkRef[];
+  /** Optional: your app, running live inside the project page. */
+  live?: LiveApp;
 };
 
 /** Everything you write about the project outside the weekly journal (data/project.ts). */
@@ -153,6 +162,7 @@ export type ProjectFrontmatter = {
   gallery?: ImageRef[];
   videos?: VideoRef[];
   links?: LinkRef[];
+  live?: LiveApp;
 };
 
 export type Project = ProjectFrontmatter & {

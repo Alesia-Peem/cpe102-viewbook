@@ -33,6 +33,7 @@ function withOwn(p: Project): Project {
     gallery: photos.length ? photos.slice(1) : p.gallery,
     videos: own.videos.length ? own.videos : p.videos,
     links: own.links.length ? own.links : p.links,
+    live: own.live ?? p.live,
   };
 }
 

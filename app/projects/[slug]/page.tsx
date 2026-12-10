@@ -11,6 +11,7 @@ import { weekColour } from "@/content/week-colours";
 import { WeekDrawing } from "@/components/drawings";
 import { PhotoStrip } from "@/components/chapter/photo-strip";
 import { SlideDeck } from "@/components/chapter/slide-deck";
+import { LiveApp } from "@/components/sections/live-app";
 import { getJournalWeeks } from "@/lib/journal";
 import path from "node:path";
 
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: p.ourTitle || p.title, description: p.summary || p.brief[0] };
 }
 
-const WEEK: Record<string, number> = { "first-project": 8, "final-project": 16 };
+const WEEK: Record<string, number> = { "first-project": 8, "final-project": 13 };
 const paragraphs = (t?: string) => (t ?? "").split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
 
 export default async function ProjectPage({ params }: Props) {
@@ -195,6 +196,8 @@ export default async function ProjectPage({ params }: Props) {
             </dl>
           </aside>
         </div>
+
+        {p.live && <LiveApp app={p.live} />}
 
         {deck && <SlideDeck id={`${slug}-deck`} deck={deck} />}
 

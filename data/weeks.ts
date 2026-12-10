@@ -414,6 +414,11 @@ The rubric wanted clear pain points and a target audience, core functions alread
       "The five modules: A to D done, scholarships in Phase 3",
       "",
     ],
+    deck: {
+      title: "Our progress presentation",
+      note: "20 slides, made in Canva",
+      slides: Array.from({ length: 20 }, (_, i) => `/images/weeks/week-13/deck/${String(i + 1).padStart(2, "0")}.jpg`),
+    },
   },
   {
     ...empty(14),

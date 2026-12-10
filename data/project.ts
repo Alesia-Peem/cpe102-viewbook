@@ -107,5 +107,10 @@ Each of us owned one area: Z (Arkkarawin) the database and core, Top (Chanavee) 
     ],
     // The test version the team deployed (sign up or log in with Google). The GitHub repo is private, so no link.
     links: [{ label: "Try ResearchPilot, test version", href: "https://researchpilot-product-test.ruijtech59.workers.dev/" }],
+    live: {
+      url: "https://researchpilot-product-test.ruijtech59.workers.dev/",
+      title: "Try ResearchPilot",
+      note: "The test version, running live. Sign in with a KMUTT account. If signing in doesn't work inside this window, open it in a new tab.",
+    },
   },
 };
