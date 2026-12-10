@@ -12,7 +12,7 @@ import { DiscChart } from "@/components/chapter/disc";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const PHOTO_MARK = /^\[photos?\s+([\d,\s]+)\]$/i;
-const DISC_MARK = /^\[disc(?:\s+([disc]))?\]$/i;
+const DISC_MARK = /^\[disc(?:\s+([^\]]*))?\]$/i;
 /** "*words*" in a week's introduction are set in orange; plain() drops the stars. */
 const plain = (text: string) => text.replace(/\*/g, "");
 const accent = (text: string) => text.split(/\*([^*]+)\*/).map((part, i) => (i % 2 ? <em key={i} className="hl">{part}</em> : part));
@@ -53,8 +53,9 @@ export function Chapter({ week, next, titleAs = "h2", project }: Props) {
   // there. Without any such line, one figure follows each paragraph in folder order: a wide photo
   // alone, a tall one paired with the next. Photos not placed go in the strip below.
   // A paragraph starting with "> " is a pull quote; a line starting with "— " under it says who said it.
-  // "[disc]" or "[disc D]" places the DISC chart (see components/chapter/disc.tsx).
-  type Block = { text: string } | { photos: JournalPhoto[] } | { quote: string; cite?: string } | { disc: true; mine?: string };
+  // "[disc]" places the DISC chart (see components/chapter/disc.tsx); "[disc D Gray D, I Orange D]"
+  // also marks types in orange, each with its label.
+  type Block = { text: string } | { photos: JournalPhoto[] } | { quote: string; cite?: string } | { disc: true; mine: Record<string, string> };
   const blocks: Block[] = paragraphs(e.description).map((text) => {
     if (text.startsWith("> ")) {
       const lines = text.slice(2).split("\n");
@@ -62,7 +63,14 @@ export function Chapter({ week, next, titleAs = "h2", project }: Props) {
       return c > 0 ? { quote: lines.slice(0, c).join(" "), cite: lines[c].slice(2) } : { quote: lines.join(" ") };
     }
     const d = text.match(DISC_MARK);
-    if (d) return { disc: true as const, mine: d[1]?.toUpperCase() };
+    if (d) {
+      const mine: Record<string, string> = {};
+      for (const item of (d[1] ?? "").split(",")) {
+        const t = item.trim().match(/^([disc])\b\s*(.*)$/i);
+        if (t) mine[t[1].toUpperCase()] = t[2] || "our house";
+      }
+      return { disc: true as const, mine };
+    }
     const m = text.match(PHOTO_MARK);
     if (!m) return { text };
     return { photos: m[1].split(/[\s,]+/).filter(Boolean).map((n) => week.photos[Number(n) - 1]).filter(Boolean) };

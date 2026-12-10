@@ -53,18 +53,18 @@ export const projectContent: ProjectContent = {
   /** Team D01. Add or remove members. Empty photo → public/images/team/member-1.jpg, member-2.jpg … */
   team: [
     { name: "Chanavee Pimprong", detail: "69070503412", photo: "" },
-    { name: "Purinat Yothinwat", detail: "69070503437", photo: "" },
-    { name: "Sirapob Techatipagorn", detail: "69070503449", photo: "" },
-    { name: "Arkkarawin Rujiprach", detail: "69070503454", photo: "" },
+    { name: "Purinat Yothinwat", detail: "69070503437", photo: "/images/team/purinat.jpg" },
+    { name: "Sirapob Techatipagorn", detail: "69070503449", photo: "/images/team/sirapob.jpg" },
+    { name: "Arkkarawin Rujiprach", detail: "69070503454", photo: "/images/team/arkkarawin.jpg" },
   ],
 
   /** The First Project — the gemstone colour sorting robot (weeks 1–8). Photos: public/images/projects/first-project/ */
-  /** The First Project (weeks 1–8). Facts from our house's presentation (week-08/deck) and data/weeks.ts → week 8.
-   *  The house name and grade are left out until the team confirms which house was ours. */
+  /** The First Project (weeks 1–8). Team D01 came from two houses, Orange D and Gray D (confirmed 10 Dec).
+   *  Facts from Orange D's presentation (week-08/deck), data/weeks.ts → week 8 and the results of 5 Oct. */
   firstProject: {
     ...project(),
-    summary: "Our colour house's gemstone-sorting robot: gesture control in manual mode, its own program in autonomous mode, and a gripper we redesigned halfway.",
-    description: `Our house of seven split into three roles. CAD (Mo, Plu and Buta) designed the gripper and made the parts on the 3D printer and the laser cutter. Robot (Tai and Peem) assembled the robot, made the mechanical adjustments and ran the tests. Coding (Bell and Khaotang) wrote the gripper control, the gesture control and the gem colour scanning.
+    summary: "Team D01 came from two colour houses, Orange D and Gray D. This is Orange D's gemstone-sorting robot: gesture control in manual mode, its own program in autonomous mode, and a gripper redesigned halfway.",
+    description: `The four of us in Team D01 came from two houses in section D, Orange D and Gray D. This write-up follows Orange D's robot, from its presentation. The house of seven split into three roles. CAD (Mo, Plu and Buta) designed the gripper and made the parts on the 3D printer and the laser cutter. Robot (Tai and Peem) assembled the robot, made the mechanical adjustments and ran the tests. Coding (Bell and Khaotang) wrote the gripper control, the gesture control and the gem colour scanning.
 
 The plan ran on a tight clock. From 7 to 10 September we brainstormed ideas, from 14 to 18 September we designed the parts in Onshape, from 21 to 28 September we coded the gesture control and the autonomous mode, and from 29 September to 1 October we tested on the field.
 
@@ -72,7 +72,7 @@ The first design did not make it. We switched to a servo-driven gripper with EPE
 
 Four problems, four fixes. The CAD model did not match the real parts, so we learned to check every measurement. Printing at INNO-X took too long, so we planned before printing anything. The servo overheated, so we made its job less demanding. And the HuskyLens camera was too hard to train, so we stopped using it.
 
-Sections C and D competed on 2 October: three five-minute rounds (manual, autonomous and the team's choice), then a ten-minute presentation with questions. Our slides are below.`,
+Sections C and D competed on 2 October: three five-minute rounds (manual, autonomous and the team's choice), then a ten-minute presentation with questions. Orange D finished with an A and Gray D with a B+. Orange D's slides are below.`,
     photos: [
       "/images/weeks/week-08/11-robot-build.jpg",
       "/images/weeks/week-08/19-robot.jpg",

@@ -19,8 +19,8 @@ import type { WeekEntry } from "@/types/journal";
  *  • A paragraph that starts with "> " is a big pull quote. Add a line that starts
  *    with "— " under it to say who said it.
  *  • sticker: two or three words for the round sticker at the top of the week.
- *  • A line on its own [disc] draws the DISC chart from the Week 2 slides; [disc D]
- *    marks the D type in orange (works with I, S or C too).
+ *  • A line on its own [disc] draws the DISC chart from the Week 2 slides.
+ *    [disc D Gray D, I Orange D] also marks D and I in orange, each with its label.
  *  Course facts (topic, dates, instructor…) live in data/syllabus.ts.
  *
  *  VOICE: written as us, first-year CPE students — casual, a little slang, still
@@ -85,9 +85,9 @@ The rest of the session was a framework in three parts. Think right: know why yo
 
 DISC got the most airtime. It sorts people into four styles along two lines: do you focus on the task or on people, and are you active or reflective? D for Dominant says “Get it done!”, I for Influential says “Let's make it fun!”, S for Steady says “Let's do it together!” and C for Compliant says “Let's do it right!”.
 
-[disc]
+[disc D Gray D, I Orange D]
 
-Then it was our turn to teach it. Group Activity #3 gave every house 20 minutes to prepare and 5 to present. Groups 1 and 2 explained what DISC is, and groups 3 to 6 each took one type and showed how to vibe with it. Gray was group 3 and took D: its slide went through how a D gets along with another D, an I, an S and a C. Then came the trick question: a team of seven Ds, seven Is, seven Ss or seven Cs, which one builds the best robot? None of them. The answer was the slide's own title: different people, better teams.
+Then it was our turn to teach it. Group Activity #3 gave every house 20 minutes to prepare and 5 to present. Groups 1 and 2 explained what DISC is, and groups 3 to 6 each took one type and showed how to vibe with it. The four of us (later Team D01) came from two of those houses: Gray, group 3, took D, and Orange, group 4, took I. Gray's slide went through how a D gets along with another D, an I, an S and a C. Then came the trick question: a team of seven Ds, seven Is, seven Ss or seven Cs, which one builds the best robot? None of them. The answer was the slide's own title: different people, better teams.
 
 [photos 8, 9]`,
   },
@@ -199,12 +199,13 @@ Each house got 40 minutes: five to set up, three five-minute rounds (manual, aut
 
 > The operators only see the arena through a video feed.
 
-The grade was out of 100: the mission score (30), the 2D, 3D and logic design (30), stability, control, use of time and troubleshooting (20), plan and teamwork (15) and a short reflection (5). Our robot changed a lot along the way: the first sketch turned into a servo-driven gripper with foam on its jaws.
+The grade was out of 100: the mission score (30), the 2D, 3D and logic design (30), stability, control, use of time and troubleshooting (20), plan and teamwork (15) and a short reflection (5). The four of us came from two houses in section D: Orange D got an A and Gray D a B+. Orange D's robot changed a lot along the way: the first sketch turned into a servo-driven gripper with foam on its jaws.
 
 [photo 22]`,
-    // From our team's presentation (Downloads/CPE102/Week 8, the Canva PDF) and the results of 5 Oct.
+    // From Orange D's presentation (Downloads/CPE102/Week 8, the Canva PDF) and the results of 5 Oct.
+    // Team D01 came from two houses, Orange D and Gray D (confirmed by the team, 10 Dec).
     activities: [
-      "Worked in three roles: CAD (Mo, Plu, Buta), Robot (Tai, Peem) and Coding (Bell, Khaotang)",
+      "Orange D worked in three roles: CAD (Mo, Plu, Buta), Robot (Tai, Peem) and Coding (Bell, Khaotang)",
       "7–10 Sep: brainstormed ideas for the robot",
       "14–18 Sep: designed the parts in Onshape",
       "21–28 Sep: coded gesture control and the autonomous mode",
@@ -218,6 +219,7 @@ The grade was out of 100: the mission score (30), the 2D, 3D and logic design (3
     ],
     results: [
       "Changed our first design to a servo-driven gripper with EPE foam on the jaws and a tag on top",
+      "Orange D got an A and Gray D got a B+",
     ],
     // Slides exported from the team's Canva design (20 pages, 1920 × 1080).
     deck: {
