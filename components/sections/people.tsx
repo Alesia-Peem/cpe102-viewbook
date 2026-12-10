@@ -3,6 +3,14 @@ import { site } from "@/content/site";
 import { resolveImage } from "@/lib/images";
 import { showSlots } from "@/lib/flags";
 
+/** The four things the reflection's first line names, each with a real photo from that week. */
+const BUILT = [
+  { week: "Week 08", title: "A robot in the arena", href: "#week-08", src: "/images/weeks/week-08/19-robot.jpg", alt: "Orange D's robot, held up in Week 8" },
+  { week: "Week 10", title: "A game on itch.io", href: "#week-10", src: "/images/weeks/week-10/06-our-game.jpg", alt: "Our game jam game, Don't Be Late to CPE 1114" },
+  { week: "Week 12", title: "A web server on Kali Linux", href: "#week-12", src: "/images/weeks/week-12/08-student-pets.jpg", alt: "The Student Pets web app on our own server" },
+  { week: "Weeks 9-14", title: "ResearchPilot", href: "/projects/final-project", src: "/images/weeks/week-13/deck/01.jpg", alt: "ResearchPilot's title slide" },
+];
+
 /** "Our attitude towards the course" — required by the Viewbook brief. Hidden until written (except while developing). */
 export function ReflectionSection() {
   const paragraphs = site.reflection.paragraphs.filter((p) => p.trim());
@@ -15,10 +23,28 @@ export function ReflectionSection() {
           {site.reflection.title}
         </h2>
         {paragraphs.length ? (
-          <div className="reflect">
-            {paragraphs.map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
+          <div className="reflect-grid">
+            <div className="reflect">
+              {paragraphs.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </div>
+            <aside className="built" aria-label="What we built">
+              <p className="label mono">What we built</p>
+              <ul>
+                {BUILT.map((b) => (
+                  <li key={b.href}>
+                    <a href={b.href}>
+                      <span className="built-img">
+                        <Image src={b.src} alt={b.alt} fill sizes="(max-width: 860px) 50vw, 200px" />
+                      </span>
+                      <span className="built-wk mono">{b.week}</span>
+                      <span className="built-t">{b.title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </aside>
           </div>
         ) : (
           <div className="slot" style={{ maxWidth: 920 }}>

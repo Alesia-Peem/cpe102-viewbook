@@ -7,6 +7,7 @@ import { sessions } from "@/content/schedule";
 import { showSlots } from "@/lib/flags";
 import { WeekDrawing } from "@/components/drawings";
 import { PhotoStrip } from "@/components/chapter/photo-strip";
+import { coveredNotes } from "@/data/covered-notes";
 import { SlideDeck } from "@/components/chapter/slide-deck";
 import { DiscChart } from "@/components/chapter/disc";
 
@@ -277,7 +278,10 @@ export function Chapter({ week, next, titleAs = "h2", project }: Props) {
                 <h3 className="h3">What the class covered</h3>
                 <ol className="covered">
                   {week.covered.map((c) => (
-                    <li key={c}>{c}</li>
+                    <li key={c} className={coveredNotes[c] ? "has-note" : undefined}>
+                      <span className="cv-t">{c}</span>
+                      {coveredNotes[c] && <span className="cv-n">{coveredNotes[c]}</span>}
+                    </li>
                   ))}
                 </ol>
               </>

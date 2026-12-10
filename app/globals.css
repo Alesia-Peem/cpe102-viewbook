@@ -449,6 +449,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .covered { list-style: none; margin: 20px 0 0; padding: 0; counter-reset: c; border-top: 1px solid var(--hair); }
 .covered li { counter-increment: c; display: grid; grid-template-columns: 48px 1fr; padding: 16px 0; border-bottom: 1px solid var(--hair); color: var(--t1); font-size: 17px; line-height: 1.5; }
 .covered li::before { content: counter(c, decimal-leading-zero); font-family: var(--mono-stack); font-size: 12px; color: var(--t3); padding-top: 4px; }
+/* Each topic with one line on what it is: the topic on the left, the line beside it (under it on phones). */
+.covered li.has-note { grid-template-columns: 48px minmax(0, 5fr) minmax(0, 6fr); column-gap: 32px; padding: 20px 0; }
+.covered .cv-n { color: var(--t2); font-size: 15px; line-height: 1.55; }
+@media (max-width: 860px) {
+  .covered li.has-note { grid-template-columns: 32px minmax(0, 1fr); column-gap: 8px; row-gap: 6px; }
+  .covered li.has-note .cv-n { grid-column: 2; }
+}
 /* "In our words" uses the full width: one column per group, wrapping when there are many. */
 .notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px 48px; margin-top: 20px; }
 .notes-grid h4 { margin: 0 0 4px; padding-bottom: 12px; border-bottom: 1px solid var(--hair-2); color: var(--t3); font-weight: 400; }
@@ -633,6 +640,19 @@ html:has(dialog[open]) { overflow: hidden; }
 
 /* reflection + team */
 .reflect { max-width: 920px; }
+/* The reflection beside the four things it names, so the right side isn't empty. */
+.reflect-grid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 30%, 420px); gap: 32px clamp(48px, 5vw, 80px); align-items: start; }
+.built { position: sticky; top: 96px; }
+.built .label { margin: 0 0 16px; }
+.built ul { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.built a { display: block; color: var(--t1); text-decoration: none; }
+.built-img { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 10px; background: var(--s2); }
+.built-img img { object-fit: cover; transition: transform 600ms var(--ease); }
+.built a:hover .built-img img { transform: scale(1.04); }
+.built-wk { display: block; margin-top: 10px; font-size: 11px; color: var(--t3); }
+.built-t { display: block; margin-top: 2px; font-size: 15px; line-height: 1.35; }
+.built a:hover .built-t { color: var(--accent); }
+@media (max-width: 1100px) { .reflect-grid { grid-template-columns: 1fr; } .built { position: static; } }
 .reflect p:first-child { font-size: clamp(24px, 2.6vw, 36px); line-height: 1.35; letter-spacing: -0.02em; color: var(--t1); margin: 0; }
 .reflect p { color: var(--body); font-size: 18px; line-height: 1.7; margin: 24px 0 0; max-width: 68ch; }
 .team { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 56px; }
