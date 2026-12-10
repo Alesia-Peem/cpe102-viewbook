@@ -43,8 +43,12 @@ export const weeks: WeekEntry[] = [
 
 Two pieces of work started this week. The first is the Viewbook — this website — a group assignment that summarises each week's topics so next year's students know what to expect. The second is the First Project: teams of six to seven students from the same colour house were formed to build a gemstone-sorting robot before the midterm.`,
     // Photo copied from Downloads/CPE102/Week 1 (original file unchanged).
-    photos: ["/images/weeks/week-01/769222284_2141030570088996_5586930292898448471_n.jpg"],
-    captions: [""],
+    // 01: top half of "766072413_…_n.jpeg" (Downloads/CPE102/Week 1), cropped above the edited bottom half.
+    photos: [
+      "/images/weeks/week-01/01-colour-houses.jpg",
+      "/images/weeks/week-01/769222284_2141030570088996_5586930292898448471_n.jpg",
+    ],
+    captions: ["", ""],
   },
   {
     ...empty(2),
@@ -122,19 +126,23 @@ Unlike the First Project, where every team built the same robot, the final proje
   },
   {
     ...empty(10),
-    // Draft from the Unity install guide and the Game Jam #40 submission guide.
-    introduction: `Game development in Unity, and the start of CPE102 Game Jam #40: two weeks to build a two-player game about the course.`,
-    description: `The class installed Unity Hub and the Unity editor and started making games. The assignment was Game Jam #40: in pairs, build a game that reminds players of CPE102 Engineering Exploration and lets at least two people play on the same screen.
+    // Draft from "CPE102_BuildaGame_Unity_2026.pdf", "CPE102 Explo Installaton Guide Unity2026.pdf" and "Submission Guide for GameJam40.pdf".
+    introduction: `A first game built step by step in Unity, and the start of CPE102 Game Jam #40: a two-player game about the course, made in pairs.`,
+    description: `The session began with what a game is and what a game engine does: it handles graphics, physics, audio and scripting, so developers do not start from scratch. The class installed Unity Hub and the Unity editor (version 6000.0.85f1), created a Universal 3D project and met the main windows of the editor: the Scene view, the Hierarchy, the Inspector and the Project window.
 
-Games are submitted on itch.io — preferably as a WebGL version that plays in the browser — with a page showing the game's icon, screenshots, concept, mechanics and controls. Entries are judged on fun and gameplay, idea and creativity, and design, including visuals, sound effects and music. Third-party assets are allowed if they are credited and licensed for student use, and the TAs provided a starter project, ModTank 2, which could be used as long as the battlefield map and the tanks or characters were new.
+A series of short tasks then built up the basics. The first ones made a cube with a material, a Rigidbody so it falls under gravity and a Collider, then an orange plane for it to land on. The slides explained prefabs, reusable blueprints for GameObjects, and C# scripts with a Start and an Update function. The later tasks used a first-person controller to collect coins, counted the score, and showed a win message on screen after ten coins. The last step exported the game with Build Profiles.
 
-The deadline was 12 November 2026 at 11:59 PM.`,
+The assignment was Game Jam #40, with the theme “One Screen, Two Destinies”. In pairs, students build a Unity game that reminds players of CPE102 Engineering Exploration and lets at least two people play on the same screen. Games are submitted on itch.io, preferably as a WebGL version that plays in the browser (a PC version is also accepted), with a page showing the icon, screenshots, concept, mechanics and controls. Entries are judged on fun and gameplay, idea and creativity, and design. Third-party assets are allowed if they are credited and licensed for student use, and the TAs' starter project, ModTank 2, could be used if the battlefield map and the tanks or characters were new. The deadline was 12 November 2026 at 11:59 PM.`,
   },
   {
     ...empty(11),
-    // Draft from the syllabus only (no slides for this week) — add what you took away from the talk.
-    introduction: `A guest lecture on the fundamentals of cyber security and the threats that systems face today.`,
-    description: `This week's guest speaker was Rattasapa Meeprapai, a cyber security engineer at the Secretariat of the Cabinet, who introduced the fundamentals of cyber security and the kinds of cyber threats that systems and their users face.`,
+    // Draft from "Cyber Security 2024 (ENG) cut.pdf".
+    introduction: `A guest lecture on cyber security: what it means, the threats people in Thailand face, and the everyday habits that keep accounts safe.`,
+    description: `This week's guest speaker was Rattasapa Meeprapai, a cyber security engineer at the Secretariat of the Cabinet. The talk started with how Thailand's Cybersecurity Act B.E. 2562 (2019) defines cyber security and cyber threats, and with the CIA triad: confidentiality, so information is not disclosed to the wrong people; integrity, so data stays accurate and complete; and availability, so information is there when it is needed.
+
+The second part was about cyber threats: who they come from, the trends in Thailand as more of daily life moves online, and call centre scams that operate from overseas and pressure victims into transferring money to fake bank accounts. The slides sorted threats into four types: cybercrime (such as phishing), hacktivism, cyber terrorism and cyber warfare, with real cases such as the 2007 cyberattacks on Estonia and Stuxnet. They also showed why a Thai citizen ID number needs protecting: some government websites ask for nothing else.
+
+The last part was cyber security awareness. It listed seven behaviours that lead to cyber risk: writing passwords on sticky notes, sharing a password, using a common password, never running a virus scan, leaving the screen unlocked, visiting risky websites and using pirated software. A good password is kept private, changed every six months, at least 12 characters long, and mixes capital and lowercase letters, numbers and special characters.`,
   },
   {
     ...empty(12),
@@ -161,9 +169,11 @@ Presentations were scored equally on a clear project topic, interesting project 
   },
   {
     ...empty(15),
-    // Upcoming (11 December 2026) — draft from the syllabus. Rewrite it after the week.
-    introduction: `The final exam, and the deadline for the final version of this Viewbook.`,
-    description: `The final exam is scheduled for 11 December 2026, run by all of the professors and TAs, and is worth 20% of the grade.
+    // Upcoming (11 December 2026). Draft from "CPE102_Exam_rules.pdf" and the syllabus. Rewrite it after the week.
+    introduction: `The final exam, held under the university's exam rules, and the deadline for the final version of this Viewbook.`,
+    description: `The final exam is scheduled for 11 December 2026, from 8.30 to 12.20 for all sections, run by all of the professors and TAs, and is worth 20% of the grade.
+
+The exam follows the university's exam rules. Students wear the university uniform and put their student ID card on the desk; without it they cannot enter. Phones and other electronic devices are not allowed, apart from any the exam itself uses and medical aids such as hearing aids, and a calculator must be the university-approved model, checked and stickered by the Student Registrar's Office, with one per student. Every page of the answer sheet carries the student's name, student ID, section and faculty. Students who arrive 15 to 30 minutes late must ask permission to enter, and after 60 minutes they lose the right to enter. No one may leave in the first 60 minutes, borrow or exchange anything, or take exam papers out of the room.
 
 The same week is the deadline for the final Viewbook — this website — which is worth 15% of the grade and brings together our notes from every week of the semester.`,
   },

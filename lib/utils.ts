@@ -18,7 +18,9 @@ export function formatDateRange(start: string, end: string) {
   const b = new Date(`${end}T00:00:00`);
   if (Number.isNaN(a.getTime()) || Number.isNaN(b.getTime())) return `${start} – ${end}`;
   const short = (d: Date, year: boolean) =>
-    d.toLocaleDateString("en-GB", { day: "numeric", month: "short", ...(year ? { year: "numeric" } : {}) });
+    d.toLocaleDateString("en-GB", { day: "numeric", month: "short", ...(year ? { year: "numeric" } : {}) }).replace("Sept", "Sep");
+  // Same month: "6–7 Aug 2026" (some ICU versions write "Sept": keep three letters)
+  if (a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth()) return `${a.getDate()}–${short(b, true)}`;
   return `${short(a, a.getFullYear() !== b.getFullYear())} – ${short(b, true)}`;
 }
 

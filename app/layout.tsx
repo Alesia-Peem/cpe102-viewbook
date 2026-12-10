@@ -1,67 +1,55 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import { Anuphan, Big_Shoulders, JetBrains_Mono, Schibsted_Grotesk } from "next/font/google";
+import { Anuphan, Geist, Geist_Mono } from "next/font/google";
 import { site } from "@/content/site";
-import { SiteHeader } from "@/components/layout/site-header";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { MotionProvider } from "@/components/motion/motion-provider";
-import { ScrollProgress } from "@/components/fx/scroll-progress";
+import { getJournalWeeks } from "@/lib/journal";
+import { weekColour } from "@/content/week-colours";
+import { SiteHeader } from "@/components/site/header";
+import { SiteFooter } from "@/components/site/footer";
+import { PageMotion } from "@/components/motion/page-motion";
 
 // Fonts are downloaded at build time and served from this site (no request to Google at runtime).
-const display = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap" });
-// Condensed display face for poster headlines and week numbers.
-const poster = Big_Shoulders({
-  subsets: ["latin"],
-  variable: "--font-poster-face",
-  display: "swap",
-  // Next.js has no metrics for this face, so use a narrow system font while it loads.
-  adjustFontFallback: false,
-  fallback: ["Arial Narrow", "Arial", "sans-serif"],
-});
-const code = JetBrains_Mono({ subsets: ["latin"], variable: "--font-code", display: "swap" });
-// Thai text (from thaiwebfonts' free list). Thai-only subset, not preloaded: the browser fetches it
-// only when a page actually contains Thai characters.
+const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
+// Thai text only: fetched by the browser only when a page contains Thai characters.
 const thai = Anuphan({ subsets: ["thai"], variable: "--font-thai", display: "swap", preload: false });
 
-const siteTitle = `${site.courseCode} Viewbook — ${site.courseName}`;
+const siteTitle = `${site.courseCode} Viewbook · ${site.courseName}`;
 const description =
-  site.tagline || `The ${site.courseCode} ${site.courseName ?? ""} viewbook${site.groupName ? ` by ${site.groupName}` : ""}: the course week by week, our two projects and what we think of it.`;
+  site.tagline ||
+  `${site.courseCode} ${site.courseName}, KMUTT Computer Engineering, week by week: what each of the 16 weeks taught, the two team projects, and what ${site.groupName} made of it.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.siteUrl),
-  title: { default: siteTitle, template: `%s | ${site.courseCode}` },
+  title: { default: siteTitle, template: `%s · ${site.courseCode} Viewbook` },
   description,
   openGraph: { title: siteTitle, description, url: "/", siteName: siteTitle, type: "website" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f6f3ec",
+  themeColor: "#000000",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const weeks = getJournalWeeks().map((w) => ({
+    n: w.id,
+    slug: w.slug,
+    title: w.heading,
+    date: w.dateLabel ?? "",
+    colour: weekColour(w.id),
+  }));
+
   return (
-    <html lang="en" className={`${display.variable} ${poster.variable} ${code.variable} ${thai.variable}`}>
-      <head>
-        {/* Without JavaScript, scroll reveals never run — show their content straight away. */}
-        <noscript>
-          <style>{`[data-reveal]{opacity:1!important;transform:none!important;filter:none!important}`}</style>
-        </noscript>
-      </head>
-      <body className="flex min-h-dvh flex-col font-sans antialiased">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-paper focus:px-4 focus:py-3"
-        >
+    <html lang="en" className={`${sans.variable} ${mono.variable} ${thai.variable}`}>
+      <body>
+        <a href="#main" className="skip">
           Skip to content
         </a>
-        <MotionProvider>
-          <SiteHeader />
-          <ScrollProgress />
-          <main id="main" className="flex-1">
-            {children}
-          </main>
-          <SiteFooter />
-        </MotionProvider>
+        <SiteHeader weeks={weeks} />
+        <main id="main">{children}</main>
+        <SiteFooter weeks={weeks} />
+        <PageMotion />
       </body>
     </html>
   );

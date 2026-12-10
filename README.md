@@ -1,168 +1,89 @@
-# CPE102 Viewbook — Engineering Exploration (Team D01)
+# CPE102 Viewbook: Engineering Exploration (Team D01)
 
 The Viewbook assignment for CPE102 Engineering Exploration (KMUTT Computer Engineering,
-semester 1/2569) by Team D01: a website that introduces the course to next year's
-students — the weekly topics, our two projects and our attitude towards the course.
-The heart of the site is **16 Weeks of Progress** (`/journal`): one large photo-led chapter per
-week. Each week also has its own page, and the home page introduces the course, lists every
-week, and presents the two projects, the reflection and the team.
+semester 1/2569): a website that walks next year's students through the course week by week,
+the two team projects, and our attitude towards the course.
+
+One long page, in this order:
+
+1. **Hero**: a particle cloud in the shape of the Week 3 Spacer part (`Spacer (1).step`) that
+   follows the cursor, with the 16 weeks listed on the left (filter them by topic) and the course
+   in short on the right.
+2. **The course**: the syllabus description, key numbers, instructors, grading, learning outcomes.
+3. **Class schedule**: the official 2026 schedule as a table; each row opens its week.
+4. **16 week chapters**: each opens full-screen on the week's first photo (or its animated line
+   drawing until photos arrive); a reading page slides up over it with the week's text, what the
+   class covered, the week's facts, the photo row, and a link on to the next week.
+5. **The two projects**, **our attitude towards the course**, **the team**.
+
+Each week also has its own page (`/weeks/week-07`), and each project one (`/projects/first-project`).
 
 ## Tech stack
 
-- [Next.js](https://nextjs.org) 16 (App Router) + React 19
-- TypeScript (strict)
-- Tailwind CSS 4
-- MDX for the two project briefs (`next-mdx-remote` + `gray-matter`)
-- Lucide icons; Big Shoulders (poster headlines), Schibsted Grotesk + JetBrains Mono, with Anuphan for Thai text (all self-hosted via `next/font`)
-- [Motion](https://motion.dev) for animation (springs, scroll reveals; all off under *reduce motion*)
-- ESLint (`eslint-config-next`)
-- Started from the [Vercel Portfolio Starter Kit](https://vercel.com/templates/next.js/portfolio-starter-kit) (MIT)
-
-## Getting started
-
-Requires **Node.js 22 LTS or newer** (20.19+ also works).
+- [Next.js](https://nextjs.org) 16 (App Router) + React 19, TypeScript (strict)
+- Plain CSS design system in `app/globals.css` (Tailwind 4 is installed but barely used)
+- [three.js](https://threejs.org) for the hero's GPU particle cloud and cursor fluid (`components/hero/`)
+- Geist + Geist Mono (Anuphan for Thai), self-hosted via `next/font`
 
 ```bash
 npm install
 npm run dev        # http://localhost:3000
+npm run build      # production build
+npm run typecheck
+npm run lint
 ```
 
-Other scripts:
+## Where things go (no code changes needed)
 
-| Command             | What it does                    |
-| ------------------- | ------------------------------- |
-| `npm run build`     | Production build                |
-| `npm run start`     | Serve the production build      |
-| `npm run typecheck` | Check TypeScript without output |
-| `npm run lint`      | ESLint (Next.js + TypeScript rules) |
+**While you run `npm run dev`, every empty spot shows a dashed box naming the file to edit or the
+photo to add.** On the published site those boxes are hidden, so nothing unfinished shows.
+(To see them on a Vercel preview, set `NEXT_PUBLIC_SHOW_SLOTS=1` there.)
 
-## Editing content (no code changes needed)
+| What | Where |
+| --- | --- |
+| A week's photos | `public/images/weeks/week-07/` — the first photo (by name: `01.jpg`, `02.jpg` …) becomes the full-screen opener, all of them go in the photo row. To add captions, list the photos and `captions` in `data/weeks.ts`. |
+| A week's text | `data/weeks.ts` — `introduction` and `description` are drafts from the course materials (marked `// Draft from …`); rewrite them in your words. `activities`, `learnings`, `challenges`, `results` fill "In our words". `title` replaces the class topic as the big heading. |
+| Course facts per week | `data/syllabus.ts` (topic, dates, instructor, covered, tools) — edit only to correct. Session times and rooms: `content/schedule.ts`. |
+| The course in our words, reflection, team | `data/project.ts` → `about.paragraphs`, `reflection.paragraphs`, `team` |
+| Team portraits | `public/images/team/member-1.jpg`, `member-2.jpg` … (4:5 portrait) |
+| Our two projects | `data/project.ts` → `firstProject`, `finalProject` (name, summary, write-up, links); photos in `public/images/projects/first-project/` (`cover.jpg` = the card picture, the rest = the photo row) |
+| Project briefs (from the course) | `content/projects/*.mdx` — edit only to correct |
 
-Anything left empty shows a clearly labelled placeholder —
-`[PROJECT IMAGE PLACEHOLDER]` with the **exact file to add**, or
-`[PROJECT DESCRIPTION — TO BE PROVIDED]` with the **file to edit** — so the
-site never looks broken while content is still being written.
+Photos: `.jpg`, `.jpeg`, `.png`, `.webp`, `.avif` (not `.heic`; export iPhone photos as JPEG).
+`content/PHOTOS.md` lists which photo belongs to which week. `content/MATERIALS.md` lists which
+course file each fact came from.
 
-### Course facts — `content/course.ts` (from the syllabus)
+## Design
 
-Course description, instructors, learning outcomes, grading, the Viewbook brief and the
-three parts of the semester, taken from the official syllabus. Edit only to correct.
-`content/MATERIALS.md` lists which course file each fact came from.
-
-### Your own text — `data/project.ts`
-
-Everything you write outside the weekly journal, in one file: the home page tagline, the
-course in your own words, your reflection (“Our attitude towards the course”), the team
-members, and your write-up of each project:
-
-```ts
-firstProject: {
-  title: "",        // your robot's name
-  summary: "",      // one sentence
-  description: "",  // full write-up; blank line ("
-
-") between paragraphs
-  photos: [],       // ["/images/projects/first-project/robot.jpg", ...] — first = cover
-  captions: [],     // one per photo (optional)
-  videos: [],       // [{ url: "https://youtu.be/…", title: "Competition run" }]
-  links: [],        // [{ label: "Source code", href: "https://github.com/…" }]
-},
-```
-
-Course name, group name and the site address are in `content/site.ts`.
-
-### The 16-week journal — `data/weeks.ts` (yours) + `data/syllabus.ts` (course facts)
-
-`data/weeks.ts` holds one entry per week, all 16 already created. Fill in what you
-have; anything empty shows a tidy placeholder on the site:
-
-```ts
-{
-  id: 7,
-  week: "Week 07",
-  title: "",                 // your headline (empty → the class topic is shown)
-  introduction: "",          // one or two sentences
-  description: "",           // full write-up; blank line ("
-
-") between paragraphs
-  activities: [],            // ["Built the LED circuit", "..."]
-  challenges: [],
-  learnings: [],
-  results: [],
-  milestones: [],
-  photos: [],                // ["/images/weeks/week-07/01.jpg", ...] — or leave empty
-  captions: [],              // one per photo, same order (optional)
-}
-```
-
-Photos: save them in `public/images/weeks/week-07/`. If `photos` is empty, every photo
-in that folder is used automatically (sorted by file name). The layout adapts to how
-many photos a week has and whether they are portrait or landscape. `content/PHOTOS.md`
-is the manifest of which photo belongs to which week.
-
-`data/syllabus.ts` holds each week's course facts (topic, dates, instructor, what was
-covered, tools) from the syllabus and course materials — edit only to correct them.
-
-The full journal is at **/journal** (“16 Weeks of Progress”); each week also has its
-own page at `/weeks/week-07`.
-
-### The two projects' course facts — `content/projects/*.mdx`
-
-`first-project.mdx` (the gemstone sorting robot) and `final-project.mdx` hold the
-brief, rules and scoring from the course documents — edit only to correct them (quote
-values that contain a colon `:`). Your own write-up goes in `data/project.ts`.
-Photos: list them in `data/project.ts`, or save `public/images/projects/first-project/cover.jpg`
-(any other photos in that folder become the gallery); the same for `final-project`.
-
-### Images — just drop files into `public/images/`
-
-Photos saved under these names appear automatically — no file needs editing:
-
-| Put the photo at | It appears as | Frame |
-| --- | --- | --- |
-| `public/images/hero/hero.jpg` | Home page main photograph | 16:9 (4:3 on phones) |
-| `public/images/about/about.jpg` | “About the course” photo | 5:4 |
-| `public/images/team/member-1.jpg`, `member-2.jpg` … | Team portraits, in order | 4:5 portrait |
-| `public/images/weeks/week-05/*.jpg` | Week 5 photos in the journal, sorted by file name (see `data/weeks.ts`) | follows each photo |
-| `public/images/projects/first-project/cover.jpg` (and `final-project`) | Project page main photo and home page card; other photos in the folder → gallery | 21:9 / 16:10 |
-
-- `.jpg`, `.jpeg`, `.png`, `.webp` and `.avif` all work (not `.heic` — export iPhone photos
-  as JPEG); Next.js resizes and compresses them. Journal photos keep their own shape; other frames
-  crop, so keep the subject central.
-- Name photos `01.jpg`, `02.jpg` … to control their order.
-- To add **captions**, list the photos in `data/weeks.ts` (or `data/project.ts`) with a
-  `captions` entry for each — a list in the file replaces the folder.
-- A path written in a data file always wins over the folder convention.
-- Placeholders show the file name they are waiting for, so you can see at a
-  glance what is still missing.
+- Black, near-monochrome, monospace labels (adapted from the AXON brief); one accent, KMUTT orange
+  `#FA5A28`, used for the current week and a few key marks.
+- Each week's colour from the official class schedule (`content/week-colours.ts`) appears only as a
+  small square next to its number and as the one highlight inside its drawing.
+- The 16 line drawings (`components/drawings/week-XX.tsx`) are drawn from the course materials:
+  the Week 3 drawing is the real Spacer part in third-angle projection, Week 8 is the First Project
+  arena with the six gemstone colours, and so on.
+- Motion: the hero particles, each chapter's title rising in, its drawing drawing itself, the
+  opener receding under the reading page, figures counting up once. All of it stops under the
+  system's "reduce motion" setting.
 
 ## Project structure
 
 ```
-app/                       Routes (App Router)
-  page.tsx                 Home page
-  journal/page.tsx         16 Weeks of Progress — all 16 chapters
-  weeks/[slug]/page.tsx    One page per week (the same chapter on its own)
-  projects/[slug]/page.tsx The two projects
+app/                     layout, home page, /weeks/[slug], /projects/[slug], globals.css
 components/
-  journal/                 Week chapters, photo layouts, empty frames, lightbox, week navigation
-  home/                    Home page parts (week rail, photo frames, parallax)
-  layout/                  Header, mobile menu, footer
-  sections/                Home page sections (hero, about, weeks, projects, reflection, team)
-  week/                    Shared week parts (week strip, gallery, videos, links)
-  ui/                      Shared building blocks (image, placeholders, section, button, title block)
-  motion/                  Animation building blocks and motion tokens
-  fx/                      Scroll progress, number ticker, hyper text, marquee
-data/                      ← your text: project.ts (projects, about, reflection, team), weeks.ts (the journal)
-                             + syllabus.ts (course facts per week)
-content/                   Course facts (course.ts, projects/*.mdx), site settings (site.ts), PHOTOS.md
-lib/                       Data loading and helpers
-types/                  TypeScript content types
-public/images/          ← all photos live here
+  hero/                  hero layout, week list + topic chips, particle cloud (three.js) + fluid
+  chapter/               one week: opener, reading page, facts rail, photo row + lightbox, next-week link
+  drawings/              the 16 animated week drawings + index
+  sections/              course, schedule, projects, reflection + team
+  site/                  header (week ticks, counter, all-weeks menu), footer
+  motion/                the single scroll controller (page-motion.tsx)
+content/                 course facts, schedule colours/sessions, project briefs, manifests
+data/                    ← your text: weeks.ts, project.ts (+ syllabus.ts course facts)
+lib/                     data loading (weeks, photos, projects), flags
+public/images/           ← all photos
 ```
 
 ## Deployment
 
-The project is ready for [Vercel](https://vercel.com): import the GitHub
-repository and deploy with the default settings. Set the environment
-variable `NEXT_PUBLIC_SITE_URL` to the final URL (used for SEO metadata).
+Ready for [Vercel](https://vercel.com) with the default settings. `NEXT_PUBLIC_SITE_URL` overrides
+the address used in metadata (otherwise the Vercel production domain is used).

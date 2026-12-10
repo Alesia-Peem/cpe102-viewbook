@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
-import { Container } from "@/components/ui/section";
 
 /** Shown if a page fails while rendering in the browser; "Try again" re-renders it. */
 export default function ErrorPage({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
@@ -11,18 +10,22 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
   }, [error]);
 
   return (
-    <Container className="py-32">
-      <p className="font-mono text-label uppercase text-accent-text">Something went wrong</p>
-      <h1 className="mt-3 text-h1 font-semibold">This page could not be shown</h1>
-      <p className="mt-4 max-w-lg text-body text-muted">Try loading it again. If it keeps happening, go back to the home page.</p>
-      <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-        <button type="button" onClick={reset} className="btn btn-primary">
-          Try again
-        </button>
-        <Link href="/" className="btn btn-secondary">
-          Back to home
-        </Link>
+    <section className="page-head" style={{ minHeight: "100svh", borderBottom: 0 }}>
+      <div className="wrap">
+        <p className="label mono">Something went wrong</p>
+        <h1 className="page-title">This page could not be shown</h1>
+        <p className="lede" style={{ marginTop: 24 }}>
+          Try loading it again. If it keeps happening, go back to the start.
+        </p>
+        <div style={{ display: "flex", gap: 12, marginTop: 32, flexWrap: "wrap" }}>
+          <button type="button" onClick={reset} className="btn btn-primary">
+            Try again
+          </button>
+          <Link href="/" className="btn btn-quiet">
+            Back to the start
+          </Link>
+        </div>
       </div>
-    </Container>
+    </section>
   );
 }

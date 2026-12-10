@@ -1,19 +1,16 @@
-import "@/components/home/home.css";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import type { CSSProperties } from "react";
 import { getProject, getProjects } from "@/lib/projects";
-import { getWeeks } from "@/lib/weeks";
-import { padWeek } from "@/lib/utils";
-import { Container, Eyebrow } from "@/components/ui/section";
-import { TitleBlock } from "@/components/ui/title-block";
-import { MdxContent } from "@/components/week/mdx-content";
-import { WeekGallery } from "@/components/week/week-gallery";
-import { WeekLinks, WeekVideos } from "@/components/week/week-media";
-import { SplitWords } from "@/components/motion/split-words";
-import { Reveal } from "@/components/motion/reveal";
-import { PhotoFrame } from "@/components/home/photo-frame";
+import { resolveImage } from "@/lib/images";
+import { imageSize } from "@/lib/image-size";
+import { showSlots } from "@/lib/flags";
+import { weekColour } from "@/content/week-colours";
+import { WeekDrawing } from "@/components/drawings";
+import { PhotoStrip } from "@/components/chapter/photo-strip";
+import path from "node:path";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -30,219 +27,197 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: p.ourTitle || p.title, description: p.summary || p.brief[0] };
 }
 
+const WEEK: Record<string, number> = { "first-project": 8, "final-project": 16 };
+const paragraphs = (t?: string) => (t ?? "").split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
+
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const p = getProject(slug);
   if (!p) notFound();
-
-  const related = getWeeks().filter((w) => w.project === slug);
-  const all = getProjects();
-  const other = all.find((x) => x.slug !== slug);
-  const number = String(all.findIndex((x) => x.slug === slug) + 1).padStart(2, "0");
+  const others = getProjects().filter((x) => x.slug !== slug);
+  const week = WEEK[slug] ?? 8;
+  const cover = resolveImage(p.cover, `/images/projects/${slug}/cover`).src;
+  const own = paragraphs(p.description);
   const maxScore = Math.max(...(p.scoring ?? []).map((s) => s.points), 1);
+  const photos = (p.gallery ?? []).flatMap((g) => {
+    if (!g.src) return [];
+    const size = imageSize(path.join(process.cwd(), "public", g.src.replace(/^\//, "")));
+    return size ? [{ src: g.src, width: size.width, height: size.height, alt: g.alt || g.caption || "Project photo", caption: g.caption }] : [];
+  });
 
   return (
-    <article aria-labelledby="project-title">
-      {/* Dark poster band: kicker, the project's number set huge, the title in condensed capitals */}
-      <div className="relative isolate overflow-hidden bg-deep pb-36 pt-6 text-white sm:pb-48 sm:pt-8">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute bottom-44 right-8 -z-10 hidden font-poster text-mega font-extrabold leading-[0.8] text-white/[0.07] sm:block"
-        >
-          {number}
-        </span>
-        <Container className="relative">
-          <div className="flex items-center gap-3 border-b-2 border-white/20 pb-2 font-mono text-label uppercase">
-            <Link href="/#projects" className="-ml-1 inline-flex min-h-11 items-center gap-1.5 px-1 text-white/70 transition-colors hover:text-white">
-              <ArrowLeft className="size-4" aria-hidden />
-              All projects
-            </Link>
-            <span aria-hidden className="ml-auto bg-yellow px-1.5 py-0.5 tracking-normal text-ink">
-              Project {number}
-            </span>
+    <article style={{ "--wk": weekColour(week) } as CSSProperties}>
+      <header className="page-head">
+        <div className="wrap course-grid">
+          <div>
+            <p className="label mono">
+              <span className="swatch" />
+              {p.kicker}
+            </p>
+            <h1 className="page-title">{p.ourTitle || p.title}</h1>
+            {p.ourTitle && <p className="lede" style={{ marginTop: 16 }}>{p.title}</p>}
+            {p.summary && <p className="lede" style={{ marginTop: 16 }}>{p.summary}</p>}
           </div>
-          <p className="mt-10 font-mono text-label uppercase text-yellow sm:mt-14">{p.kicker}</p>
-          <h1 id="project-title" className="mt-4 max-w-6xl font-poster text-poster font-extrabold uppercase text-balance">
-            <SplitWords text={p.ourTitle || p.title} />
-          </h1>
-          {p.ourTitle ? <p className="mt-5 max-w-3xl text-lead text-white/70">{p.title}</p> : null}
-          {p.summary ? <p className="mt-4 max-w-2xl text-lead text-white/70">{p.summary}</p> : null}
-        </Container>
-      </div>
-
-      <Container className="pb-24 sm:pb-32">
-        <div className="media-in relative z-10 -mt-24 sm:-mt-36">
-          <div className="print">
-            <PhotoFrame
-              image={p.cover}
-              fallbackPath={`/images/projects/${slug}/cover`}
-              label="Our project — main photo"
-              code={`Fig. P${Number(number)}`}
-              aspect="aspect-[4/3] md:aspect-[21/9]"
-              sizes="(min-width: 1280px) 1200px, 100vw"
-              priority
-            />
+          <div className={`proj-visual${cover ? "" : " draw-still"}`} style={{ alignSelf: "end" }}>
+            {cover ? <Image src={cover} alt={p.cover?.alt || p.title} fill sizes="(max-width: 860px) 100vw, 50vw" priority /> : <WeekDrawing week={week} />}
           </div>
         </div>
+      </header>
 
-        {/* The brief (course facts) + key facts */}
-        <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-7">
-            <Eyebrow>The brief</Eyebrow>
-            <h2 className="mt-4 font-poster text-h1 font-extrabold uppercase">What the course asked for</h2>
-            <div className="mt-6 space-y-4 text-body text-ink">
-              {p.brief.map((para) => (
-                <p key={para}>{para}</p>
-              ))}
-            </div>
-            {p.requirements?.length ? (
-              <ul className="mt-8 space-y-2.5 border-t-2 border-ink pt-6 text-small text-ink">
-                {p.requirements.map((r) => (
-                  <li key={r} className="flex gap-3">
-                    <span aria-hidden className="mt-2 inline-block size-1.5 shrink-0 rotate-45 bg-accent" />
-                    {r}
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-            {p.swatches?.length ? (
-              <div className="mt-8">
-                <p className="font-mono text-label uppercase text-muted">The six gemstone colours</p>
-                <ul className="mt-3 grid grid-cols-2 gap-px border border-ink bg-ink sm:grid-cols-3">
+      <section className="sheet" style={{ borderRadius: 0, borderTop: 0 }} aria-label="The brief">
+        <div className="wrap sheet-grid">
+          <div className="prose">
+            <h2 className="h3" style={{ marginTop: 0 }}>
+              The brief
+            </h2>
+            {p.brief.map((b, i) => (
+              <p key={i} className={i === 0 ? "lead" : undefined} style={i === 0 ? { marginTop: 20 } : undefined}>
+                {b}
+              </p>
+            ))}
+
+            {p.requirements && p.requirements.length > 0 && (
+              <>
+                <h2 className="h3">Requirements</h2>
+                <ol className="covered">
+                  {p.requirements.map((r) => (
+                    <li key={r}>{r}</li>
+                  ))}
+                </ol>
+              </>
+            )}
+
+            {p.swatches && p.swatches.length > 0 && (
+              <>
+                <h2 className="h3">The six gemstone colours</h2>
+                <div className="gems">
                   {p.swatches.map((s) => (
-                    <li key={s.name} className="flex items-center gap-3 bg-paper p-2.5 text-small text-ink">
-                      <span aria-hidden className="h-8 w-5 shrink-0" style={{ background: s.hex }} />
+                    <span className="gem" key={s.name} style={{ "--g": s.hex } as CSSProperties}>
+                      <i aria-hidden="true" />
                       {s.name}
+                    </span>
+                  ))}
+                </div>
+              </>
+            )}
+
+            {p.schedule && p.schedule.length > 0 && (
+              <>
+                <h2 className="h3">Competition day</h2>
+                <ol className="timeline">
+                  {p.schedule.map((s, i) => (
+                    <li key={i}>
+                      <span>{s.label}</span>
+                      <span>{s.time}</span>
+                    </li>
+                  ))}
+                </ol>
+              </>
+            )}
+
+            {p.scoring && p.scoring.length > 0 && (
+              <>
+                <h2 className="h3">How it is scored</h2>
+                <ul className="bars" data-bars="" style={{ marginTop: 20 }}>
+                  {p.scoring.map((s) => (
+                    <li key={s.label}>
+                      <span>
+                        {s.label}
+                        {s.detail && <small>{s.detail}</small>}
+                      </span>
+                      <span className="track" aria-hidden="true">
+                        <span className="fill" style={{ ["--v" as string]: (s.points / maxScore) * 30 }} />
+                      </span>
+                      <b>{s.points}</b>
                     </li>
                   ))}
                 </ul>
-              </div>
-            ) : null}
+              </>
+            )}
+
+            <h2 className="h3">Our project</h2>
+            {own.length ? (
+              own.map((t, i) => <p key={i}>{t}</p>)
+            ) : (
+              showSlots && (
+                <div className="slot">
+                  <span className="slot-tag mono">Team D01 writes this part</span>
+                  <p className="slot-path">data/project.ts → {slug === "first-project" ? "firstProject" : "finalProject"} → title, summary, description</p>
+                  <div className="sk" style={{ width: "92%" }} />
+                  <div className="sk" style={{ width: "80%" }} />
+                  <div className="sk" style={{ width: "50%" }} />
+                </div>
+              )
+            )}
+            {p.links && p.links.length > 0 && (
+              <p>
+                {p.links.map((l) => (
+                  <a key={l.href} className="link" href={l.href} target="_blank" rel="noreferrer" style={{ marginRight: 20 }}>
+                    {l.label}
+                  </a>
+                ))}
+              </p>
+            )}
           </div>
 
-          <aside className="lg:col-span-4 lg:col-start-9">
-            <div className="lg:sticky lg:top-24">
-              {/* The official title in plain case, as on a drawing's title block (the heading is set in capitals). */}
-              <div className="border border-b-0 border-line-strong px-3 py-2.5">
-                <p className="font-mono text-label uppercase text-muted">Title</p>
-                <p className="mt-1 text-small font-medium text-ink">{p.title}</p>
-              </div>
-              <TitleBlock
-                rows={[
-                  { label: "When", value: p.weeks },
-                  { label: "Team", value: p.team },
-                  { label: "Due", value: p.due },
-                  { label: "Weight", value: p.weight },
-                ]}
-              />
-              {related.length ? (
-                <div className="mt-6">
-                  <p className="font-mono text-label uppercase text-muted">Related weeks</p>
-                  <ul className="mt-2">
-                    {related.map((w) => (
-                      <li key={w.slug}>
-                        <Link href={`/weeks/${w.slug}`} className="nav-link -ml-3 gap-2 text-ink">
-                          <span className="font-mono text-label text-accent-text">W{padWeek(w.week)}</span>
-                          {w.title}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
+          <aside className="rail" aria-label="Project facts">
+            <div className="rail-head mono">
+              <span className="swatch" />
+              {p.kicker.split(" · ")[0]}
             </div>
+            <dl>
+              <div>
+                <dt className="mono">When</dt>
+                <dd>{p.weeks}</dd>
+              </div>
+              <div>
+                <dt className="mono">Team</dt>
+                <dd>{p.team}</dd>
+              </div>
+              <div>
+                <dt className="mono">Due</dt>
+                <dd>{p.due}</dd>
+              </div>
+              <div>
+                <dt className="mono">Weight</dt>
+                <dd>{p.weight}</dd>
+              </div>
+              {p.milestones?.map((m) => (
+                <div key={m.week}>
+                  <dt className="mono">{m.week}</dt>
+                  <dd>{m.label}</dd>
+                </div>
+              ))}
+            </dl>
           </aside>
         </div>
 
-        {/* Schedule / milestones + scoring */}
-        <div className="mt-20 grid gap-12 border-t-2 border-ink pt-12 md:grid-cols-2 md:gap-10">
-          {p.schedule?.length || p.milestones?.length ? (
-            <Reveal>
-              <p className="text-h3 font-semibold">{p.schedule?.length ? "Competition day" : "Milestones"}</p>
-              <ol className="mt-5 border-t border-line">
-                {(p.schedule ?? []).map((s, i) => (
-                  <li key={i} className="flex items-baseline justify-between gap-4 border-b border-line py-3 text-small">
-                    <span className="text-ink">{s.label}</span>
-                    <span className="shrink-0 font-mono text-label uppercase text-muted">{s.time}</span>
-                  </li>
-                ))}
-                {(p.milestones ?? []).map((m) => (
-                  <li key={m.week} className="flex gap-4 border-b border-line py-3 text-small">
-                    <span className="w-16 shrink-0 font-mono text-label uppercase leading-[inherit] text-accent-text">{m.week}</span>
-                    <span className="text-ink">{m.label}</span>
-                  </li>
-                ))}
-              </ol>
-            </Reveal>
-          ) : null}
-          {p.scoring?.length ? (
-            <Reveal delay={0.06}>
-              <p className="text-h3 font-semibold">{slug === "first-project" ? "Scoring rubric (100 points)" : "Progress presentation scoring"}</p>
-              <ol className="mt-5 space-y-4">
-                {p.scoring.map((s) => (
-                  <li key={s.label}>
-                    <div className="flex items-baseline justify-between gap-3 text-small">
-                      <span className="font-medium text-ink">{s.label}</span>
-                      <span className="font-mono tabular-nums text-ink">{s.points}{slug === "first-project" ? " pts" : "%"}</span>
-                    </div>
-                    <div className="mt-1.5 h-2.5">
-                      <div className="h-full bg-ink" style={{ width: `${(s.points / maxScore) * 100}%` }} />
-                    </div>
-                    {s.detail ? <p className="mt-1 text-small text-muted">{s.detail}</p> : null}
-                  </li>
-                ))}
-              </ol>
-            </Reveal>
-          ) : null}
-        </div>
+        <PhotoStrip
+          id={`${slug}-photos`}
+          title="Project photos"
+          photos={photos}
+          emptyPaths={showSlots && photos.length === 0 ? [1, 2, 3].map((n) => `public/images/projects/${slug}/0${n}.jpg`) : []}
+        />
+      </section>
 
-        {/* Our project (the user's own write-up) */}
-        <section aria-labelledby="ours-heading" className="focus-ink mt-24 bg-yellow px-5 py-10 sm:px-10 sm:py-14">
-          <p className="flex items-center gap-2 font-mono text-label uppercase text-ink"><span aria-hidden className="inline-block size-1.5 bg-ink" />Our project</p>
-          <h2 id="ours-heading" className="mt-4 font-poster text-poster font-extrabold uppercase">
-            {p.ourTitle || "What we built"}
-          </h2>
-          <div className="mt-8 max-w-3xl">
-            {p.description ? (
-              <div className="space-y-5 text-body text-ink">
-                {p.description.split(/\n\s*\n/).map((para, i) => (
-                  <p key={i} className="whitespace-pre-line">
-                    {para.trim()}
-                  </p>
-                ))}
+      {others.map((o) => (
+        <Link key={o.slug} className="next" href={`/projects/${o.slug}`} style={{ "--wk": weekColour(WEEK[o.slug] ?? 16) } as CSSProperties}>
+          <div className="wrap next-in">
+            <div>
+              <div className="next-k mono">
+                <span className="swatch" />
+                The other project · {o.weeks}
               </div>
-            ) : p.body ? (
-              <MdxContent source={p.body} />
-            ) : (
-              <div className="border-l-2 border-ink py-1 pl-4 text-ink">
-                <p className="font-mono text-label uppercase">[Project description — to be provided]</p>
-                <p className="mt-1 text-body">Our project: the idea, how we built it, what worked and what we would change.</p>
-                <p className="mt-1 font-mono text-label">Edit: data/project.ts → {slug === "first-project" ? "firstProject" : "finalProject"}.description</p>
-              </div>
-            )}
+              <div className="next-t">{o.ourTitle || o.title}</div>
+            </div>
+            <span className="next-go" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </span>
           </div>
-        </section>
-
-        <div className="mt-20 space-y-20 sm:space-y-24">
-          <WeekGallery images={p.gallery ?? []} week={slug === "first-project" ? 8 : 16} />
-          <WeekVideos videos={p.videos ?? []} />
-          <WeekLinks links={p.links ?? []} />
-        </div>
-
-        {other ? (
-          <nav aria-label="Other project" className="mt-24">
-            <Link href={`/projects/${other.slug}`} className="bar-link group flex items-center justify-between gap-6 bg-deep px-5 py-6 text-white sm:px-8 sm:py-8">
-              <span>
-                <span className="font-mono text-label uppercase text-yellow">Next · {other.kicker}</span>
-                <span className="mt-2 block font-poster text-h1 font-extrabold uppercase leading-[0.95] text-balance">{other.ourTitle || other.title}</span>
-              </span>
-              <span aria-hidden className="bar-arrow flex size-12 shrink-0 items-center justify-center rounded-full bg-yellow text-ink sm:size-14">
-                <ArrowRight className="size-6" />
-              </span>
-            </Link>
-          </nav>
-        ) : null}
-      </Container>
+        </Link>
+      ))}
     </article>
   );
 }

@@ -199,16 +199,31 @@ export const syllabusWeeks: SyllabusWeek[] = [
     phase: "class",
     deliverable: "Viewbook updating",
     covered: [
+      "What a game engine does: graphics, physics, audio and scripting",
       "Installing Unity Hub and the Unity editor",
-      "Game Jam #40: build a game in pairs",
+      "The Unity editor: Scene view, Hierarchy, Inspector and Project window",
+      "GameObjects, components, Rigidbody and Collider, prefabs and C# scripts",
+      "Lab: a coin-collecting game with a score and a win message, exported with Build Profiles",
+      "Game Jam #40, theme “One Screen, Two Destinies”: build a game in pairs",
       "The game must remind players of CPE102 and support two players on one screen",
-      "Submit a playable WebGL build on itch.io (deadline 12 November 2026)",
+      "Submit a WebGL (preferred) or PC build on itch.io (deadline 12 November 2026)",
       "Judged on fun and gameplay, idea and creativity, and design"
     ],
     tools: [
       {
         label: "Unity",
         href: "https://unity.com"
+      },
+      {
+        label: "Unity Asset Store",
+        href: "https://assetstore.unity.com"
+      },
+      {
+        label: "Visual Studio Code",
+        href: "https://code.visualstudio.com"
+      },
+      {
+        label: "ModTank 2 starter project (from the TAs)"
       },
       {
         label: "CPE102 Game Jam #40 on itch.io",
@@ -226,8 +241,27 @@ export const syllabusWeeks: SyllabusWeek[] = [
     phase: "class",
     deliverable: "Viewbook updating",
     covered: [
-      "Fundamentals of cyber security",
-      "Cyber threats"
+      "Fundamentals of cyber security, as defined in Thailand's Cybersecurity Act B.E. 2562 (2019)",
+      "The CIA triad: confidentiality, integrity and availability",
+      "Cyber threats: who they come from, and trends in Thailand",
+      "Call centre scams and phishing",
+      "Four types of cyber threat: cybercrime, hacktivism, cyber terrorism and cyber warfare",
+      "Why a Thai citizen ID number needs protecting",
+      "Seven behaviours that lead to cyber risk, and how to make a good password"
+    ],
+    tools: [
+      {
+        label: "How Secure Is My Password?",
+        href: "https://howsecureismypassword.net"
+      },
+      {
+        label: "LastPass",
+        href: "https://www.lastpass.com"
+      },
+      {
+        label: "1Password",
+        href: "https://1password.com"
+      }
     ]
   },
   {
@@ -294,7 +328,14 @@ export const syllabusWeeks: SyllabusWeek[] = [
     date: "2026-12-11",
     instructor: "All professors and TAs",
     phase: "class",
-    deliverable: "Viewbook final submission"
+    deliverable: "Viewbook final submission",
+    covered: [
+      "Exam rules: university uniform, and a student ID card on the desk",
+      "No phones or electronic devices; one university-approved calculator with the Registrar's sticker",
+      "Name, student ID, section and faculty on every page of the answer sheet",
+      "Arriving 15 to 30 minutes late needs permission; after 60 minutes entry is refused",
+      "No leaving in the first 60 minutes, no borrowing, and no exam papers taken out"
+    ]
   },
   {
     week: 16,
