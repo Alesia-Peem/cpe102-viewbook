@@ -60,39 +60,37 @@ export function Hero({ weeks }: { weeks: JournalWeek[] }) {
         </HeroWeeks>
 
         <div className="hero-about">
-          <h1>Fifteen weeks to think like an engineer</h1>
-          <div className="blk">
-            <h2>[course]</h2>
-            <p>
-              CPE102 Engineering Exploration, Department of Computer Engineering, KMUTT. Hands-on labs in room CPE 1114,
-              6 August to 11 December 2026.
-            </p>
-          </div>
-          <div className="blk opt">
-            <h2>[this viewbook]</h2>
-            <p>Written by Team D01 for next year&apos;s first-years: what each week taught, the two team projects, and what we made of the course.</p>
-          </div>
-          <div className="blk opt">
-            <h2>[inside]</h2>
-            <ul>
-              <li>CAD in Onshape</li>
-              <li>ESP32</li>
-              <li>AI and machine learning</li>
-              <li>Chatbots</li>
-              <li>C on the POP-168</li>
-              <li>Unity games</li>
-              <li>Cyber security</li>
-              <li>Linux servers</li>
-            </ul>
-          </div>
-          <div className="blk">
-            <h2>[start]</h2>
-            <a href="#week-01">Week 01 → What Engineers Do?</a>
-            <a href="#schedule">Schedule → all 15 weeks</a>
-            <a href="#projects">Projects → the robot and the final project</a>
+          <p className="hero-kick mono">CPE102 · KMUTT · Semester 1/2569</p>
+          <h1>
+            Fifteen weeks to think like an <em>engineer</em>
+          </h1>
+          <p className="hero-lede">
+            Engineering Exploration, written up week by week by Team D01 for next year&apos;s freshies: what each week
+            taught, the robot, ResearchPilot, and what we made of it all.
+          </p>
+          <dl className="hero-facts mono">
+            <div>
+              <dt>When</dt>
+              <dd>6 Aug – 11 Dec 2026</dd>
+            </div>
+            <div>
+              <dt>Where</dt>
+              <dd>Lab room CPE 1114</dd>
+            </div>
+            <div>
+              <dt>Inside</dt>
+              <dd>15 weeks · 2 projects</dd>
+            </div>
+          </dl>
+          <div className="hero-actions">
+            <a className="btn btn-primary" href="#week-01">
+              Start with Week 01
+            </a>
+            <a className="btn btn-quiet" href="#schedule">
+              All 15 weeks
+            </a>
           </div>
         </div>
-
         <a className="hero-cue mono" href="#course">
           ↓ The course
         </a>

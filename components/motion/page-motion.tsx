@@ -25,14 +25,16 @@ export function PageMotion() {
           const el = e.target as HTMLElement;
           if (el.classList.contains("opener")) el.parentElement?.classList.add("inview");
           else if (el.classList.contains("draw")) el.classList.add("play");
-          else if (el.dataset.bars !== undefined) el.classList.add("on");
+          else if (el.dataset.bars !== undefined || el.matches(".fig-print, .fig-dwg, .next")) el.classList.add("on");
           else if (el.dataset.count !== undefined) countUp(el, reduce);
           io.unobserve(el);
         }
       },
-      { threshold: 0.25 },
+      { threshold: 0.2 },
     );
-    document.querySelectorAll<HTMLElement>(".opener, .draw, [data-bars], [data-count]").forEach((el) => {
+    // Photos start hidden only once this runs, so nothing is lost without JavaScript.
+    if (!reduce) document.documentElement.classList.add("fx");
+    document.querySelectorAll<HTMLElement>(".opener, .draw, [data-bars], [data-count], .fig-print, .fig-dwg, .next").forEach((el) => {
       if (el.closest(".draw-still")) return;
       io.observe(el);
     });

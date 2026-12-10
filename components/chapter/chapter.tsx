@@ -27,7 +27,7 @@ const paragraphs = (text: string) =>
     .map((p) => p.trim())
     .filter(Boolean);
 
-type NextLink = { href: string; kicker: string; title: string; sub?: string; colour?: string };
+type NextLink = { href: string; kicker: string; title: string; sub?: string; colour?: string; photo?: { src: string; alt: string } };
 
 type Props = {
   week: JournalWeek;
@@ -360,7 +360,12 @@ export function Chapter({ week, next, titleAs = "h2", project }: Props) {
       </article>
 
       {next && (
-        <a className="next" href={next.href} style={next.colour ? ({ "--wk": next.colour } as CSSProperties) : undefined}>
+        <a className={`next${next.photo ? " has-photo" : ""}`} href={next.href} style={next.colour ? ({ "--wk": next.colour } as CSSProperties) : undefined}>
+          {next.photo && (
+            <div className="next-photo" aria-hidden="true">
+              <Image src={next.photo.src} alt="" fill sizes="100vw" quality={70} />
+            </div>
+          )}
           <div className="wrap next-in">
             <div>
               <div className="next-k mono">
@@ -390,6 +395,8 @@ export function nextLinkFor(week: JournalWeek | undefined, fallback: NextLink): 
     title: week.heading,
     sub: week.headingIsTopic ? week.subtitle : week.topic,
     colour: weekColour(week.id),
+    // The next week's opener photo, shown faded behind its title (same rule as the opener: big enough not to blur).
+    photo: week.photos[0] && week.photos[0].width >= 1200 ? { src: week.photos[0].src, alt: "" } : undefined,
   };
 }
 
@@ -418,7 +425,7 @@ function Figure({ photos, week, n, beside }: { photos: JournalPhoto[]; week: Jou
       <div className="dwg-frame">
         <div className="dwg-row" style={{ aspectRatio: `${sum} / 1` }}>
           {photos.map((p, i) => (
-            <div key={p.src} className="dwg-cell" style={{ flex: `${ratios[i]} 1 0` }}>
+            <div key={p.src} className="dwg-cell" style={{ flex: `${ratios[i]} 1 0`, "--c": i } as CSSProperties}>
               <Image src={p.src} alt={p.alt} fill sizes={`(max-width: 900px) ${Math.round((100 * ratios[i]) / sum)}vw, ${Math.round((880 * ratios[i]) / sum)}px`} />
             </div>
           ))}

@@ -32,8 +32,8 @@ const CAMERA_BASE = new THREE.Vector3(-1.17, 0, 6);
 const ACCENT = new THREE.Color(0.98, 0.35, 0.16); // KMUTT orange #FA5A28 (raw shader values)
 
 /** Group placement on a landscape (>= 1.6 aspect) viewport. */
-const GROUP_POSITION = new THREE.Vector3(0.343, 0.16, -1);
-const GROUP_SCALE = 2.5;
+const GROUP_POSITION = new THREE.Vector3(0.06, 0.16, -1);
+const GROUP_SCALE = 2.35;
 /**
  * The group is pushed back along the camera ray through GROUP_POSITION (and scaled up by the
  * same factor, so its screen size is unchanged). The sprite size ramps with camera distance
@@ -295,7 +295,7 @@ export function createParticleEngine(
   const layout = (aspect: number): void => {
     // Landscape: the part sits right of centre. Narrower screens: shrink to fit and drift to centre.
     const t = clampMap(aspect, 0.6, 1.6, 0, 1);
-    const fit = clampMap(aspect, 0.4, 1.35, 0.5, 1);
+    const fit = clampMap(aspect, 0.4, 1.75, 0.5, 1);
     const k = options.tune?.k ?? GROUP_DEPTH;
     group.position.set(THREE.MathUtils.lerp(0.18, options.tune?.x ?? GROUP_POSITION.x, t), options.tune?.y ?? GROUP_POSITION.y, GROUP_POSITION.z);
     group.position.sub(CAMERA_BASE).multiplyScalar(k).add(CAMERA_BASE);
