@@ -472,6 +472,19 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .prose .covered .cv-body .cv-about, .sheet-grid > .prose .covered .cv-body .cv-about { grid-column: 1 / -1; margin: 0; font-size: 16px; line-height: 1.55; color: var(--t1); text-transform: none; }
 .covered .cv-body li { counter-increment: none; display: block; position: relative; padding: 3px 0 3px 16px; border: 0; color: var(--t1); font-size: 15px; line-height: 1.5; }
 .covered .cv-body li::before { content: ""; position: absolute; left: 0; top: 0.95em; width: 8px; height: 1px; padding: 0; background: var(--accent); }
+/* The whole list folds under its heading, closed until tapped. */
+.prose > .cv-all { clear: both; }
+.cv-all > summary { display: flex; align-items: center; gap: 16px; margin-top: 96px; padding-bottom: 20px; border-bottom: 1px solid var(--hair); cursor: pointer; list-style: none; }
+.cv-all > summary::-webkit-details-marker { display: none; }
+.prose .cv-all > summary .h3 { margin: 0; flex: 1; font-size: clamp(30px, 3vw, 42px); letter-spacing: -0.035em; transition: color 160ms var(--ease); }
+.cv-all > summary:hover .h3 { color: var(--accent); }
+.cv-all > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.cv-all-n { font-size: 12px; color: var(--t3); }
+.cv-more-lg { flex: none; width: 40px; height: 40px; }
+.cv-more-lg::before, .cv-more-lg::after { width: 14px; }
+.cv-all[open] > summary .cv-more-lg::after { rotate: 0deg; }
+.cv-all[open] > summary .cv-more-lg { border-color: var(--accent); }
+.cv-all .covered { margin-top: 0; border-top: 0; animation: cv-open 260ms var(--ease); }
 @keyframes cv-open { from { opacity: 0; translate: 0 -4px; } }
 @media (prefers-reduced-motion: reduce) { .cv-body { animation: none; } }
 @media (max-width: 860px) {

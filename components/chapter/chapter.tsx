@@ -274,8 +274,12 @@ export function Chapter({ week, next, titleAs = "h2", project }: Props) {
             )}
 
             {week.covered.length > 0 && (
-              <>
-                <h3 className="h3">What the class covered</h3>
+              <details className="cv-all">
+                <summary>
+                  <h3 className="h3">What the class covered</h3>
+                  <span className="cv-all-n mono">{week.covered.length} topics</span>
+                  <span className="cv-more cv-more-lg" aria-hidden="true" />
+                </summary>
                 <ol className="covered">
                   {week.covered.map((c) => {
                     const n = coveredNotes[c];
@@ -307,7 +311,7 @@ export function Chapter({ week, next, titleAs = "h2", project }: Props) {
                     );
                   })}
                 </ol>
-              </>
+              </details>
             )}
 
             {notes.length > 0 ? (
