@@ -74,15 +74,15 @@ The first design did not make it. We switched to a servo-driven gripper with EPE
 
 Four problems, four fixes. The CAD model did not match the real parts, so we learned to check every measurement. Printing at INNO-X took too long, so we planned before printing anything. The servo overheated, so we made its job less demanding. And the HuskyLens camera was too hard to train, so we stopped using it.
 
-Sections C and D competed on 2 October: three five-minute rounds (manual, autonomous and the team's choice), then a ten-minute presentation with questions. Orange D finished with an A and Gray D with a B+. Orange D's slides are below.`,
+Sections C and D competed on 2 October: three five-minute rounds (manual, autonomous and the team's choice), then a ten-minute presentation with questions. Orange D's slides are below.`,
     photos: [
       "/images/weeks/week-08/11-robot-build.jpg",
       "/images/weeks/week-08/19-robot.jpg",
       "/images/weeks/week-08/16-floor-test.jpg",
     ],
     captions: ["Wiring the base: ESP32, servos and wheels", "The finished robot", "A floor test on paper colour areas"],
-    /** On the project's card on the home page (the grades are in data/weeks.ts → week 8). */
-    result: { label: "Result", value: "A", note: "Orange D's grade for the robot. Gray D got a B+." },
+    /** On the project's card on the home page (no grades here, by the team's choice). */
+    result: { label: "The team", value: "3", of: "roles", note: "CAD, building and coding, split across Orange D's seven" },
   },
 
   /** The Final Project (Week 9 – 14 December). Facts from our progress presentation deck (20 Nov 2026). */

@@ -199,7 +199,7 @@ Each house got 40 minutes: five to set up, three five-minute rounds (manual, aut
 
 > The operators only see the arena through a video feed.
 
-The grade was out of 100: the mission score (30), the 2D, 3D and logic design (30), stability, control, use of time and troubleshooting (20), plan and teamwork (15) and a short reflection (5). The four of us came from two houses in section D: Orange D got an A and Gray D a B+. Orange D's robot changed a lot along the way: the first sketch turned into a servo-driven gripper with foam on its jaws.
+The grade was out of 100: the mission score (30), the 2D, 3D and logic design (30), stability, control, use of time and troubleshooting (20), plan and teamwork (15) and a short reflection (5). The four of us came from two houses in section D, Orange D and Gray D. Orange D's robot changed a lot along the way: the first sketch turned into a servo-driven gripper with foam on its jaws.
 
 [photo 22]`,
     // From Orange D's presentation (Downloads/CPE102/Week 8, the Canva PDF) and the results of 5 Oct.
@@ -219,7 +219,6 @@ The grade was out of 100: the mission score (30), the 2D, 3D and logic design (3
     ],
     results: [
       "Changed our first design to a servo-driven gripper with EPE foam on the jaws and a tag on top",
-      "Orange D got an A and Gray D got a B+",
     ],
     // Slides exported from the team's Canva design (20 pages, 1920 × 1080).
     deck: {

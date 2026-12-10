@@ -342,6 +342,19 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   padding: clamp(72px, 11vh, 112px) 0 clamp(72px, 11vh, 112px);
 }
 .sheet-grid { display: block; }
+/* Wide screens: the week's story on the left, its facts in a column on the right that stays in
+   view while you read, so no side of the page is left empty. Narrower screens keep one column. */
+@media (min-width: 1101px) {
+  .sheet-grid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(240px, 24%, 320px); column-gap: clamp(48px, 5vw, 80px); align-items: start; }
+  .sheet-grid > .sheet-head { grid-column: 1 / -1; }
+  .sheet-grid > .prose { grid-column: 1; grid-row: 2; }
+  .sheet-grid > .prose > :not(.fig, .pull, .notes-grid) { max-width: none; }
+  .sheet-grid > .prose p { font-size: 18px; }
+  .sheet-grid > .rail { grid-column: 2; grid-row: 2; position: sticky; top: 96px; margin: 0; }
+  .sheet-grid > .rail dl { flex-direction: column; border-bottom: 0; }
+  .sheet-grid > .rail dl > div { max-width: none; border-bottom: 1px solid var(--hair); }
+  .sheet-grid .fig-dwg { width: calc(100% - 48px); }
+}
 .prose { min-width: 0; }
 .prose > :not(.fig, .pull, .notes-grid) { max-width: 680px; }
 
