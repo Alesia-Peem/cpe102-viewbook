@@ -437,8 +437,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .covered li { counter-increment: c; display: grid; grid-template-columns: 48px 1fr; padding: 16px 0; border-bottom: 1px solid var(--hair); color: var(--t1); font-size: 17px; line-height: 1.5; }
 .covered li::before { content: counter(c, decimal-leading-zero); font-family: var(--mono-stack); font-size: 12px; color: var(--t3); padding-top: 4px; }
 .notes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; margin-top: 20px; }
-.notes-grid h4 { margin: 0 0 8px; color: var(--t3); font-weight: 400; }
-.notes-grid ul { margin: 0; padding-left: 18px; color: var(--body); font-size: 16px; line-height: 1.6; }
+.notes-grid h4 { margin: 0 0 4px; padding-bottom: 12px; border-bottom: 1px solid var(--hair-2); color: var(--t3); font-weight: 400; }
+/* One idea per row: a hairline between items and a short orange dash, so long items don't run together. */
+.notes-grid ul { margin: 0; padding: 0; list-style: none; color: var(--body); font-size: 16px; line-height: 1.55; }
+.notes-grid li { position: relative; padding: 12px 0 12px 24px; border-bottom: 1px solid var(--hair); }
+.notes-grid li::before { content: ""; position: absolute; left: 0; top: calc(12px + 0.775em); width: 10px; height: 2px; background: var(--accent); }
 /* Week facts: one row across the top of the sheet. */
 .rail { margin-bottom: clamp(56px, 9vh, 96px); }
 /* Project pages keep a small label above their facts row. */
