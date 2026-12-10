@@ -449,13 +449,38 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .covered { list-style: none; margin: 20px 0 0; padding: 0; counter-reset: c; border-top: 1px solid var(--hair); }
 .covered li { counter-increment: c; display: grid; grid-template-columns: 48px 1fr; padding: 16px 0; border-bottom: 1px solid var(--hair); color: var(--t1); font-size: 17px; line-height: 1.5; }
 .covered li::before { content: counter(c, decimal-leading-zero); font-family: var(--mono-stack); font-size: 12px; color: var(--t3); padding-top: 4px; }
-/* Each topic with one line on what it is: the topic on the left, the line beside it (under it on phones). */
-.covered li.has-note { grid-template-columns: 48px minmax(0, 5fr) minmax(0, 6fr); column-gap: 32px; padding: 20px 0; }
+/* Each topic with one line on what it is; a tap opens what we got from it and how (data/covered-notes.ts). */
+.covered li.has-note { display: block; padding: 0; }
+.covered li.has-note::before { position: absolute; margin-top: 24px; }
+.covered li.has-note { position: relative; }
+.cv-row, .cv summary { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 24px; column-gap: 32px; padding: 20px 0 20px 48px; }
+.cv summary { cursor: pointer; list-style: none; transition: background-color 160ms var(--ease); }
+.cv summary::-webkit-details-marker { display: none; }
+.cv summary:hover { background: rgba(255, 255, 255, 0.02); }
+.cv summary:hover .cv-t { color: var(--accent); }
+.cv summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.covered .cv-t { transition: color 160ms var(--ease); }
 .covered .cv-n { color: var(--t2); font-size: 15px; line-height: 1.55; }
+.cv-more { position: relative; width: 24px; height: 24px; margin-top: 1px; border: 1px solid var(--hair-2); border-radius: 50%; }
+.cv-more::before, .cv-more::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 1px; translate: -50% -50%; background: var(--t2); transition: rotate 240ms var(--ease); }
+.cv-more::after { rotate: 90deg; }
+.cv[open] .cv-more::after { rotate: 0deg; }
+.cv[open] .cv-more { border-color: var(--accent); }
+.cv-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px 32px; margin: 0 0 20px 48px; padding: 16px 20px; border-left: 2px solid var(--accent); background: var(--s2); border-radius: 0 10px 10px 0; animation: cv-open 260ms var(--ease); }
+.prose .covered .cv-body p, .sheet-grid > .prose .covered .cv-body p { margin: 0 0 6px; font-size: 11px; line-height: 1.4; color: var(--t3); text-transform: uppercase; }
+.covered .cv-body ul { margin: 0; padding: 0; list-style: none; }
+.covered .cv-body li { counter-increment: none; display: block; position: relative; padding: 3px 0 3px 16px; border: 0; color: var(--t1); font-size: 15px; line-height: 1.5; }
+.covered .cv-body li::before { content: ""; position: absolute; left: 0; top: 0.95em; width: 8px; height: 1px; padding: 0; background: var(--accent); }
+@keyframes cv-open { from { opacity: 0; translate: 0 -4px; } }
+@media (prefers-reduced-motion: reduce) { .cv-body { animation: none; } }
 @media (max-width: 860px) {
-  .covered li.has-note { grid-template-columns: 32px minmax(0, 1fr); column-gap: 8px; row-gap: 6px; }
-  .covered li.has-note .cv-n { grid-column: 2; }
+  .covered li.has-note::before { margin-top: 20px; }
+  .cv-row, .cv summary { grid-template-columns: minmax(0, 1fr) 24px; row-gap: 6px; column-gap: 12px; padding-left: 32px; }
+  .cv-row .cv-n, .cv summary .cv-n { grid-column: 1; }
+  .cv summary .cv-more { grid-column: 2; grid-row: 1; }
+  .cv-body { margin-left: 32px; padding: 14px 16px; }
 }
+
 /* "In our words" uses the full width: one column per group, wrapping when there are many. */
 .notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px 48px; margin-top: 20px; }
 .notes-grid h4 { margin: 0 0 4px; padding-bottom: 12px; border-bottom: 1px solid var(--hair-2); color: var(--t3); font-weight: 400; }
