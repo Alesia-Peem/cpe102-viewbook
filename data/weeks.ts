@@ -398,7 +398,7 @@ The fix is five modules in one workspace: Project & Team, Tasks, Documents & Res
 
 [photos 4, 5]
 
-Planning, no cap: 14 of 18 tasks done and nothing late. Each of us owned one area — Z the database and core, TOP the AI features, PEEM the tasks, GEETONG the accounts — and every change was reviewed before merging. We were honest about what went wrong too. The foundation started late because we built the riskiest part, the AI, first. Tasks were split by guesswork, so we built AI Task Split, which reads what each member says they are good at. And the free-tier AI has limits, so every call goes through Cloudflare AI Gateway, and the AI only drafts — a person confirms.
+Planning, no cap: 14 of 18 tasks done and nothing late. Each of us owned one area — Z (Arkkarawin) the database and core, Top (Chanavee) the AI features, Peem (Purinat) the tasks, Geetong (Sirapob) the accounts — and every change was reviewed before merging. We were honest about what went wrong too. The foundation started late because we built the riskiest part, the AI, first. Tasks were split by guesswork, so we built AI Task Split, which reads what each member says they are good at. And the free-tier AI has limits, so every call goes through Cloudflare AI Gateway, and the AI only drafts — a person confirms.
 
 The rubric wanted clear pain points and a target audience, core functions already working, clear roles, and a detailed work plan, so the whole deck was built around those four. We ended with a question for the committee: which faculty should we pilot AdvisorMatch with first? Scores came out on 21 November, and the final project ends with a poster presentation on 14 December.`,
     activities: ["Presented ResearchPilot's progress as team D01 on 20 November", "Ran live demos of AdvisorMatch and the Research Assistant"],
@@ -417,7 +417,8 @@ The rubric wanted clear pain points and a target audience, core functions alread
   },
   {
     ...empty(14),
-    // Game Day posts (study guide W14-01), the rules doc "Rule CPE102 Valorant", and what our group told us.
+    // Game Day posts (study guide W14-01), the rules doc "Rule CPE102 Valorant", and what our group told us
+    // (10 Dec: we played VALORANT and lost in the first round).
     sticker: "GG",
     introduction: `Game Day: a whole afternoon of games run by the TAs — and yes, *it counted for points*.`,
     description: `Game Day was Monday 23 November from 1 PM, worth 10 raw points: registering and showing up earned 7 to 10, registering and not showing up 6, and not registering 5. Everyone picked one game — VALORANT, Overwatch, RoV, Teamfight Tactics or Among Us, or offline games like UNO, poker and the card game Slave.
@@ -426,12 +427,12 @@ The VALORANT tournament ran in room 1115 on the 11th floor of Wissawa Wattana an
 
 [photo 2]
 
-As for us, group D01 lost our first match. It's okay though.
+As for us, group D01 played VALORANT and went out in that best-of-one first round. One map, no second chance. It's okay though.
 
 > We took the L and kept the lesson: teamwork is communication.`,
-    activities: ["Played in Game Day as group D01"],
+    activities: ["Played VALORANT on Game Day as group D01"],
     learnings: ["Teamwork is communication"],
-    results: ["Lost our first match — an L, but we learned from it"],
+    results: ["Lost our first-round VALORANT match — an L, but we learned from it"],
     captions: ["", "One of the matches: SBD beat PPL 13–11 on Abyss"],
   },
   {

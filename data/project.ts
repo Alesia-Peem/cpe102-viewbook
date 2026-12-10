@@ -52,10 +52,10 @@ export const projectContent: ProjectContent = {
 
   /** Team D01. Add or remove members. Empty photo → public/images/team/member-1.jpg, member-2.jpg … */
   team: [
-    { name: "Chanavee Pimprong", detail: "69070503412", photo: "" },
-    { name: "Purinat Yothinwat", detail: "69070503437", photo: "/images/team/purinat.jpg" },
-    { name: "Sirapob Techatipagorn", detail: "69070503449", photo: "/images/team/sirapob.jpg" },
-    { name: "Arkkarawin Rujiprach", detail: "69070503454", photo: "/images/team/arkkarawin.jpg" },
+    { name: "Chanavee Pimprong", detail: "Top · 69070503412", photo: "" },
+    { name: "Purinat Yothinwat", detail: "Peem · 69070503437", photo: "/images/team/purinat.jpg" },
+    { name: "Sirapob Techatipagorn", detail: "Geetong · 69070503449", photo: "/images/team/sirapob.jpg" },
+    { name: "Arkkarawin Rujiprach", detail: "Z · 69070503454", photo: "/images/team/arkkarawin.jpg" },
   ],
 
   /** The First Project — the gemstone colour sorting robot (weeks 1–8). Photos: public/images/projects/first-project/ */
@@ -94,7 +94,7 @@ So ResearchPilot has five modules. Project & Team keeps the brief, invites and r
 
 Under the hood: Next.js and TypeScript running on Cloudflare, Supabase for data, login and files, Gemini through Cloudflare AI Gateway, papers from OpenAlex and advisor profiles from KMUTT data. Two rules for the AI: every answer shows its sources, and the AI only drafts — a person confirms before anything is saved or sent. Row-level security means non-members see nothing in a workspace.
 
-Each of us owned one area: Z the database and core, TOP the AI features, PEEM the tasks, GEETONG the accounts, with code review and CI shared by the team. At the progress presentation on 20 November, 14 of 18 tasks were done and nothing was late; what was left was code review, repo and CI, debugging and the final presentation.`,
+Each of us owned one area: Z (Arkkarawin) the database and core, Top (Chanavee) the AI features, Peem (Purinat) the tasks and Geetong (Sirapob) the accounts, with code review and CI shared by the team. At the progress presentation on 20 November, 14 of 18 tasks were done and nothing was late; what was left was code review, repo and CI, debugging and the final presentation.`,
     photos: [
       "/images/weeks/week-13/01-progress-presentation.jpg",
       "/images/weeks/week-13/03-presenting.jpg",
