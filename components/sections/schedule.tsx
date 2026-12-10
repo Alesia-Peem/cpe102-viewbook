@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { JournalWeek } from "@/types/journal";
 import { weekColour } from "@/content/week-colours";
+import { SemesterTimeline } from "@/components/sections/timeline";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -26,6 +27,8 @@ export function ScheduleSection({ weeks }: { weeks: JournalWeek[] }) {
             From the syllabus&apos;s class schedule for 2026. The small square is each week&apos;s colour on that schedule. Pick a week to open it.
           </p>
         </div>
+
+        <SemesterTimeline weeks={weeks} />
 
         <div className="sched">
           {PHASES.map((ph) => (
