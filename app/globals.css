@@ -343,7 +343,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .sheet-grid { display: block; }
 .prose { min-width: 0; }
-.prose > :not(.fig, .pull) { max-width: 680px; }
+.prose > :not(.fig, .pull, .notes-grid) { max-width: 680px; }
 
 /* ── Top of each week: kicker, the introduction set big, a giant outline week number, a sticker ── */
 .sheet-head { position: relative; min-height: 320px; padding-bottom: clamp(48px, 7vh, 72px); }
@@ -436,7 +436,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .covered { list-style: none; margin: 20px 0 0; padding: 0; counter-reset: c; border-top: 1px solid var(--hair); }
 .covered li { counter-increment: c; display: grid; grid-template-columns: 48px 1fr; padding: 16px 0; border-bottom: 1px solid var(--hair); color: var(--t1); font-size: 17px; line-height: 1.5; }
 .covered li::before { content: counter(c, decimal-leading-zero); font-family: var(--mono-stack); font-size: 12px; color: var(--t3); padding-top: 4px; }
-.notes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; margin-top: 20px; }
+/* "In our words" uses the full width: one column per group, wrapping when there are many. */
+.notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px 48px; margin-top: 20px; }
 .notes-grid h4 { margin: 0 0 4px; padding-bottom: 12px; border-bottom: 1px solid var(--hair-2); color: var(--t3); font-weight: 400; }
 /* One idea per row: a hairline between items and a short orange dash, so long items don't run together. */
 .notes-grid ul { margin: 0; padding: 0; list-style: none; color: var(--body); font-size: 16px; line-height: 1.55; }
