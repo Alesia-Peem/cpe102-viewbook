@@ -41,12 +41,13 @@ export const projectContent: ProjectContent = {
 
   reflection: {
     /** "Our attitude towards the course" — the first paragraph is set large.
-     *  DRAFT (10 Dec), built only from what the weeks already say — the team should read it and
-     *  change anything that isn't how we really feel. */
+     *  Rewritten 10 Dec from what the weeks say; every fact is in data/weeks.ts. The team should
+     *  still check that it sounds like us. */
     paragraphs: [
-      "We came in expecting lectures. We left having built a robot, a game, a web server and a research app, and knowing that working together is a skill too.",
-      "The lessons that stuck were the simple ones. Solve the right problem, not the first one you see. A good plan is not one that never changes; it helps the team adapt when things change, and our robot's design changed halfway. Different people make better teams. And on Game Day we took the L and kept the lesson: teamwork is communication.",
-      "If we could tell next year's freshies one thing, it would be the line from week 1: less sitting and listening, more doing. Show up to the lab, try it with your hands, break it, fix it. That is the whole course.",
+      "We walked in expecting lectures. Fifteen weeks later we had robots in the arena, a game on itch.io, a web server running on Kali Linux and a research app you can actually open and log into. Not bad for freshies.",
+      "Looking back, almost every big moment was really about teamwork. Orange D split the robot into three jobs, CAD, building and coding, and when the design changed halfway, the plan changed with it. ResearchPilot reached its progress talk with 14 of 18 tasks done because each of us owned one area. DISC said it in week 2: different people, better teams. And when we took the L on Game Day, the lesson still landed: teamwork is communication.",
+      "We also got good at learning things nobody had taught us yet. AI in week 5, chatbots in week 6, Unity in week 10, Linux in week 12: each one started as something new and ended as something we built. Which is lowkey what Aj. Jumpol's final-exam hint means. It covers everything we teach and everything we don't teach, and engineering lives in that second part.",
+      "So, to next year's freshies: less sitting and listening, more doing. Show up to the lab, try it with your hands, break it, fix it, and talk to your team more than you think you need to. That's the whole course, no cap.",
     ],
   },
 
