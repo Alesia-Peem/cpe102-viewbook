@@ -105,5 +105,7 @@ Each of us owned one area: Z (Arkkarawin) the database and core, Top (Chanavee) 
       "The survey: 16 of 20 students use three or more apps for one project",
       "The five modules: A to D done, scholarships in Phase 3",
     ],
+    // The test version the team deployed (sign up or log in with Google). The GitHub repo is private, so no link.
+    links: [{ label: "Try ResearchPilot, test version", href: "https://researchpilot-product-test.ruijtech59.workers.dev/" }],
   },
 };
