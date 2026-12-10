@@ -45,7 +45,7 @@ export const projectContent: ProjectContent = {
      *  still check that it sounds like us. */
     paragraphs: [
       "We walked in expecting lectures. Fifteen weeks later we had robots in the arena, a game on itch.io, a web server running on Kali Linux and a research app you can actually open and log into. Not bad for freshies.",
-      "Looking back, almost every big moment was really about teamwork. Orange D split the robot into three jobs, CAD, building and coding, and when the design changed halfway, the plan changed with it. ResearchPilot reached its progress talk with 14 of 18 tasks done because each of us owned one area. DISC said it in week 2: different people, better teams. And when we took the L on Game Day, the lesson still landed: teamwork is communication.",
+      "Looking back, almost every big moment was really about teamwork. Orange D split the robot into three jobs, CAD, building and coding, and when the design changed halfway, the plan changed with it. ResearchPilot went from 14 of 18 tasks at the progress talk to all 18 of 18 done, because each of us owned one area. DISC said it in week 2: different people, better teams. And when we took the L on Game Day, the lesson still landed: teamwork is communication.",
       "We also got good at learning things nobody had taught us yet. AI in week 5, chatbots in week 6, Unity in week 10, Linux in week 12: each one started as something new and ended as something we built. Which is lowkey what Aj. Jumpol's final-exam hint means. It covers everything we teach and everything we don't teach, and engineering lives in that second part.",
       "So, to next year's freshies: less sitting and listening, more doing. Show up to the lab, try it with your hands, break it, fix it, and talk to your team more than you think you need to. That's the whole course, no cap.",
     ],
@@ -95,7 +95,7 @@ So ResearchPilot has five modules. Project & Team keeps the brief, invites and r
 
 Under the hood: Next.js and TypeScript running on Cloudflare, Supabase for data, login and files, Gemini through Cloudflare AI Gateway, papers from OpenAlex and advisor profiles from KMUTT data. Two rules for the AI: every answer shows its sources, and the AI only drafts — a person confirms before anything is saved or sent. Row-level security means non-members see nothing in a workspace.
 
-Each of us owned one area: Z (Arkkarawin) the database and core, Top (Chanavee) the AI features, Peem (Purinat) the tasks and Geetong (Sirapob) the accounts, with code review and CI shared by the team. At the progress presentation on 20 November, 14 of 18 tasks were done and nothing was late; what was left was code review, repo and CI, debugging and the final presentation.`,
+Each of us owned one area: Z (Arkkarawin) the database and core, Top (Chanavee) the AI features, Peem (Purinat) the tasks and Geetong (Sirapob) the accounts, with code review and CI shared by the team. At the progress presentation on 20 November, 14 of 18 tasks were done and nothing was late; what was left was code review, repo and CI, debugging and the final presentation. By 10 December, all 18 of 18 were done.`,
     photos: [
       "/images/weeks/week-13/01-progress-presentation.jpg",
       "/images/weeks/week-13/03-presenting.jpg",
