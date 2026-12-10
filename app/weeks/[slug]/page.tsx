@@ -7,7 +7,7 @@ import { Chapter } from "@/components/chapter/chapter";
 
 type Props = { params: Promise<{ slug: string }> };
 
-// Only the 16 weeks of the semester are valid pages.
+// Only the 15 weeks in the viewbook are valid pages.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -18,10 +18,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const week = getJournalWeeks().find((w) => w.slug === slug);
   if (!week) return {};
-  return { title: `${week.label} · ${week.heading}`, description: week.entry.introduction || week.subtitle || week.topic };
+  return { title: `${week.label} · ${week.heading}`, description: week.entry.introduction.replace(/\*/g, "") || week.subtitle || week.topic };
 }
 
-const PROJECT_WEEK: Record<number, string> = { 8: "first-project", 16: "final-project" };
+const PROJECT_WEEK: Record<number, string> = { 8: "first-project", 13: "final-project" };
 
 /** One week on its own page: the same chapter as on the home page, leading on to the next week's page. */
 export default async function WeekPage({ params }: Props) {
@@ -47,7 +47,7 @@ export default async function WeekPage({ params }: Props) {
               sub: next.headingIsTopic ? next.subtitle : next.topic,
               colour: weekColour(next.id),
             }
-          : { href: "/#projects", kicker: "Next · after the sixteen weeks", title: "The two projects" }
+          : { href: "/#projects", kicker: "Next · after the fifteen weeks", title: "The two projects" }
       }
     />
   );

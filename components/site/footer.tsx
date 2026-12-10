@@ -23,7 +23,7 @@ export function SiteFooter({ weeks }: { weeks: NavWeek[] }) {
           </div>
           {[weeks.slice(0, half), weeks.slice(half)].map((col, i) => (
             <div key={i}>
-              <p className="mono">{i === 0 ? "Weeks 01–08" : "Weeks 09–16"}</p>
+              <p className="mono">{i === 0 ? "Weeks 01–08" : "Weeks 09–15"}</p>
               <ul>
                 {col.map((w) => (
                   <li key={w.n}>

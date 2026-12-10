@@ -10,6 +10,8 @@ import { showSlots } from "@/lib/flags";
 import { weekColour } from "@/content/week-colours";
 import { WeekDrawing } from "@/components/drawings";
 import { PhotoStrip } from "@/components/chapter/photo-strip";
+import { SlideDeck } from "@/components/chapter/slide-deck";
+import { getJournalWeeks } from "@/lib/journal";
 import path from "node:path";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -38,6 +40,8 @@ export default async function ProjectPage({ params }: Props) {
   const week = WEEK[slug] ?? 8;
   const cover = resolveImage(p.cover, `/images/projects/${slug}/cover`).src;
   const own = paragraphs(p.description);
+  // The team's presentation lives with its week (data/weeks.ts → deck); show it here too.
+  const deck = getJournalWeeks().find((w) => w.id === week)?.deck;
   const maxScore = Math.max(...(p.scoring ?? []).map((s) => s.points), 1);
   const photos = (p.gallery ?? []).flatMap((g) => {
     if (!g.src) return [];
@@ -191,6 +195,8 @@ export default async function ProjectPage({ params }: Props) {
             </dl>
           </aside>
         </div>
+
+        {deck && <SlideDeck id={`${slug}-deck`} deck={deck} />}
 
         <PhotoStrip
           id={`${slug}-photos`}

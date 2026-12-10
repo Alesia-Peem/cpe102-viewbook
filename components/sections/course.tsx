@@ -41,8 +41,8 @@ export function CourseSection() {
 
         <div className="facts">
           <div className="fact">
-            <b data-count="16">16</b>
-            <span className="mono">Weeks · 6 Aug – 14 Dec 2026</span>
+            <b data-count="15">15</b>
+            <span className="mono">Weeks · 6 Aug – 11 Dec 2026</span>
           </div>
           <div className="fact">
             <b data-count="2">2</b>

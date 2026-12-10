@@ -7,11 +7,11 @@ the two team projects, and our attitude towards the course.
 One long page, in this order:
 
 1. **Hero**: a particle cloud in the shape of the Week 3 Spacer part (`Spacer (1).step`) that
-   follows the cursor, with the 16 weeks listed on the left (filter them by topic) and the course
+   follows the cursor, with the 15 weeks listed on the left (filter them by topic) and the course
    in short on the right.
 2. **The course**: the syllabus description, key numbers, instructors, grading, learning outcomes.
 3. **Class schedule**: the official 2026 schedule as a table; each row opens its week.
-4. **16 week chapters**: each opens full-screen on the week's first photo (or its animated line
+4. **15 week chapters**: each opens full-screen on the week's first photo (or its animated line
    drawing until photos arrive); a reading page slides up over it with the week's text, what the
    class covered, the week's facts, the photo row, and a link on to the next week.
 5. **The two projects**, **our attitude towards the course**, **the team**.

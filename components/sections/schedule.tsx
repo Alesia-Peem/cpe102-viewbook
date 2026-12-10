@@ -7,7 +7,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const PHASES = [
   { from: 1, to: 8, title: "An Integrated Project", note: "Weeks 01–08 · the First Project" },
   { from: 9, to: 9, title: "Midterm", note: "Week 09 · the second project's teams form" },
-  { from: 10, to: 16, title: "The Class Project", note: "Weeks 10–16 · the Final Project" },
+  { from: 10, to: 15, title: "The Class Project", note: "Weeks 10–15 · the Final Project" },
 ];
 
 /** The official class schedule, re-set as a table: each row opens that week's chapter. */
@@ -19,7 +19,7 @@ export function ScheduleSection({ weeks }: { weeks: JournalWeek[] }) {
           <div>
             <p className="label mono">Class schedule</p>
             <h2 className="h2" id="schedule-h">
-              Sixteen weeks, one topic each
+              Fifteen weeks, one topic each
             </h2>
           </div>
           <p className="lede">

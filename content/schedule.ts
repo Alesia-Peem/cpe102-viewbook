@@ -1,6 +1,6 @@
 /**
  * Session times and rooms from the official "CPE 102 Class Schedule for 2026" (syllabus, page 4).
- * Weeks 1–13: Thursday and Friday, four sections. Weeks 14–16: one session for all sections.
+ * Weeks 1–13: Thursday and Friday, four sections. Weeks 14–15: one session for all sections.
  */
 type Sessions = { when: string; sections: string; room: string };
 
@@ -12,9 +12,8 @@ const weekly: Sessions = {
 
 export const sessions: Record<number, Sessions> = {
   ...Object.fromEntries(Array.from({ length: 13 }, (_, i) => [i + 1, weekly])),
-  14: { when: "Mon 13.30–17.20", sections: "A–D together", room: "To be announced" },
-  15: { when: "Fri 8.30–12.20", sections: "A–D together", room: "To be announced" },
-  16: { when: "Mon 8.30–12.20", sections: "A–D together", room: "To be announced" },
+  14: { when: "Mon 13.30–17.20", sections: "A–D together", room: "Room 1115, Wissawa Wattana Building" },
+  15: { when: "Fri 9.00–12.00 (arrive 8.30)", sections: "A–D together", room: "SCL216 (Slope600), Fundamental Science Laboratory Building (N7)" },
 };
 
 /** Topic filters for the week list in the hero (our grouping, not the syllabus's). */
@@ -34,7 +33,6 @@ export const weekTags: Record<number, string[]> = {
   13: ["Projects"],
   14: ["Teamwork"],
   15: ["Exams"],
-  16: ["Projects"],
 };
 
 export const tagOrder = ["All", "Design", "Hardware", "Software", "AI", "Security", "Teamwork", "Projects", "Exams"];

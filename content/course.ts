@@ -59,7 +59,7 @@ export const course = {
   phases: [
     { id: "integrated", weeks: "Weeks 1–8", title: "An Integrated Project", note: "Topics that build up to the First Project competition." },
     { id: "midterm", weeks: "Week 9", title: "Midterm Exams", note: "The Three Challenges, and grouping for the second project." },
-    { id: "class", weeks: "Weeks 10–16", title: "The Class Project", note: "New topics alongside the open final project." },
+    { id: "class", weeks: "Weeks 10–15", title: "The Class Project", note: "New topics alongside the open final project." },
   ],
 } as const;
 

@@ -9,14 +9,14 @@ export default function NotFound() {
           No such page in this viewbook
         </h1>
         <p className="lede" style={{ marginTop: 24 }}>
-          The viewbook has one page for each of the 16 weeks and one for each project.
+          The viewbook has one page for each of the 15 weeks and one for each project.
         </p>
         <div style={{ display: "flex", gap: 12, marginTop: 32, flexWrap: "wrap" }}>
           <Link href="/" className="btn btn-primary">
             Go to the start
           </Link>
           <Link href="/#schedule" className="btn btn-quiet">
-            See all 16 weeks
+            See all 15 weeks
           </Link>
         </div>
       </div>

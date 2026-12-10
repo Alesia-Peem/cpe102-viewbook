@@ -8,7 +8,7 @@ import { ReflectionSection, TeamSection } from "@/components/sections/people";
 import { Chapter, nextLinkFor } from "@/components/chapter/chapter";
 
 /** Weeks that open a project's page from their chapter. */
-const PROJECT_WEEK: Record<number, string> = { 8: "first-project", 16: "final-project" };
+const PROJECT_WEEK: Record<number, string> = { 8: "first-project", 13: "final-project" };
 
 export default function Home() {
   const weeks = getJournalWeeks();
@@ -25,7 +25,7 @@ export default function Home() {
           <Chapter
             key={w.slug}
             week={w}
-            next={nextLinkFor(weeks[i + 1], { href: "#projects", kicker: "Next · after the sixteen weeks", title: "The two projects" })}
+            next={nextLinkFor(weeks[i + 1], { href: "#projects", kicker: "Next · after the fifteen weeks", title: "The two projects" })}
             project={p && { href: `/projects/${p.slug}`, title: p.ourTitle || p.title, text: `${p.weeks} · ${p.team} · ${p.weight.split(" (")[0]}` }}
           />
         );

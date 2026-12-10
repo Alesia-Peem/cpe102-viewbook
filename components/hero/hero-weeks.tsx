@@ -26,7 +26,7 @@ export function HeroWeeks({ tags, children }: { tags: string[]; children: React.
           </button>
         ))}
       </div>
-      <div className="hero-list" ref={list} aria-label="The 16 weeks">
+      <div className="hero-list" ref={list} aria-label="The 15 weeks">
         {children}
       </div>
     </>

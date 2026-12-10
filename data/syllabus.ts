@@ -336,15 +336,5 @@ export const syllabusWeeks: SyllabusWeek[] = [
       "Arriving 15 to 30 minutes late needs permission; after 60 minutes entry is refused",
       "No leaving in the first 60 minutes, no borrowing, and no exam papers taken out"
     ]
-  },
-  {
-    week: 16,
-    title: "Final Project Presentations",
-    subtitle: "Poster Presentations",
-    date: "2026-12-14",
-    instructor: "All professors and TAs",
-    phase: "class",
-    deliverable: "Poster presentation · Final project report",
-    project: "final-project"
   }
 ];

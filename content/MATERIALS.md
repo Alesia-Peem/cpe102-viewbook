@@ -28,7 +28,7 @@ large (AI & ML is 52 MB), and a public viewbook should link to them only with pe
 | `Progress Presentation.pdf`, `Term Project Progress Presentation Guide (1).pdf` | Week 13 and `content/projects/final-project.mdx` — timing and scoring of the progress presentation |
 | `CPE102_Exam_rules.pdf` | Week 15 — the university's exam rules, in Thai and English (uniform and ID card, devices and calculators, lateness, answer sheets, leaving the room). The file does not say which exam it is for; it is placed with the final exam because the syllabus grades only a final exam (20%), and the week 9 midterm, "The Three Challenges", ran in the normal lab sessions |
 
-No materials were provided for weeks 1, 6, 9, 14 and 16; those weeks use the syllabus only.
+No materials were provided for weeks 1, 6, 9 and 14; those weeks use the syllabus only. Week 16 is not in the viewbook.
 
 ## Differences between the syllabus and the slides
 

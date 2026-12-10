@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { syllabusWeeks } from "@/data/syllabus";
 import { weeks as entries } from "@/data/weeks";
-import type { JournalPhoto, JournalWeek, WeekEntry } from "@/types/journal";
+import type { JournalDeck, JournalPhoto, JournalWeek, WeekEntry } from "@/types/journal";
 import { imageSize } from "@/lib/image-size";
 import { formatDate, formatDateRange } from "@/lib/utils";
 
@@ -43,13 +43,23 @@ function resolvePhotos(entry: WeekEntry, slug: string, label: string): JournalPh
   });
 }
 
+function resolveDeck(entry: WeekEntry): JournalDeck | undefined {
+  const deck = entry.deck;
+  if (!deck) return undefined;
+  const slides = deck.slides.filter(Boolean).flatMap((src, i) => {
+    const size = imageSize(path.join(PUBLIC, src.replace(/^\//, "")));
+    return size ? [{ src, width: size.width, height: size.height, alt: `${deck.title}, slide ${i + 1}` }] : [];
+  });
+  return slides.length ? { title: deck.title, note: deck.note, slides } : undefined;
+}
+
 function isUpcoming(date: string | undefined, now: Date) {
   if (!date) return false;
   const d = new Date(`${date}T00:00:00+07:00`);
   return !Number.isNaN(d.getTime()) && d.getTime() > now.getTime();
 }
 
-/** All 16 weeks: course facts + your entry + photos. Always 16, whatever is filled in. */
+/** All 15 weeks: course facts + your entry + photos. Always 15, whatever is filled in. */
 export function getJournalWeeks(now = new Date()): JournalWeek[] {
   return syllabusWeeks.map((s) => {
     const entry = entries.find((e) => e.id === s.week) ?? ({ id: s.week, week: `Week ${pad(s.week)}`, title: "", introduction: "", description: "", activities: [], challenges: [], learnings: [], results: [], milestones: [], photos: [], captions: [] } satisfies WeekEntry);
@@ -78,6 +88,7 @@ export function getJournalWeeks(now = new Date()): JournalWeek[] {
       tools: s.tools ?? [],
       entry,
       photos: resolvePhotos(entry, slug, label),
+      deck: resolveDeck(entry),
       upcoming: isUpcoming(s.date, now),
     };
   });

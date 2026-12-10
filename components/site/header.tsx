@@ -109,7 +109,7 @@ export function SiteHeader({ weeks }: { weeks: NavWeek[] }) {
           className="counter"
           aria-expanded={open}
           aria-controls="all-weeks"
-          aria-label={open ? "Close the list of weeks" : `Open the list of all 16 weeks${current ? `, now reading week ${current.n}` : ""}`}
+          aria-label={open ? "Close the list of weeks" : `Open the list of all 15 weeks${current ? `, now reading week ${current.n}` : ""}`}
           onClick={() => setOpen((o) => !o)}
         >
           {open ? (
@@ -126,7 +126,7 @@ export function SiteHeader({ weeks }: { weeks: NavWeek[] }) {
         <div className="menu-inner">
           <div>
             <p className="mono muted" style={{ margin: "0 0 16px" }}>
-              All 16 weeks
+              All 15 weeks
             </p>
             <div className="menu-weeks">
               {weeks.map((w, i) => (

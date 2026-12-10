@@ -1,14 +1,26 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import type { JournalWeek } from "@/types/journal";
+import type { JournalPhoto, JournalWeek } from "@/types/journal";
 import { weekColour } from "@/content/week-colours";
 import { sessions } from "@/content/schedule";
 import { showSlots } from "@/lib/flags";
 import { WeekDrawing } from "@/components/drawings";
 import { PhotoStrip } from "@/components/chapter/photo-strip";
+import { SlideDeck } from "@/components/chapter/slide-deck";
+import { DiscChart } from "@/components/chapter/disc";
 
 const pad = (n: number) => String(n).padStart(2, "0");
+const PHOTO_MARK = /^\[photos?\s+([\d,\s]+)\]$/i;
+const DISC_MARK = /^\[disc(?:\s+([disc]))?\]$/i;
+/** "*words*" in a week's introduction are set in orange; plain() drops the stars. */
+const plain = (text: string) => text.replace(/\*/g, "");
+const accent = (text: string) => text.split(/\*([^*]+)\*/).map((part, i) => (i % 2 ? <em key={i} className="hl">{part}</em> : part));
+/** "08-field-queue.jpg" → "Field queue": the photo's file name, for photos without a caption. */
+const nameOf = (src: string) => {
+  const n = (src.split("/").pop() ?? "").replace(/\.[a-z]+$/i, "").replace(/^\d+[-_]?/, "").replace(/[-_]+/g, " ").trim();
+  return n.charAt(0).toUpperCase() + n.slice(1);
+};
 const paragraphs = (text: string) =>
   text
     .split(/\n\s*\n/)
@@ -29,11 +41,65 @@ type Props = {
 export function Chapter({ week, next, titleAs = "h2", project }: Props) {
   const Title = titleAs;
   const colour = weekColour(week.id);
-  const cover = week.photos[0];
+  // The first photo opens the chapter full-screen, so only if it is big enough not to blur;
+  // a small one (e.g. a cropped slide) stays in the photo strip and the line drawing opens instead.
+  const first = week.photos[0];
+  const cover = first && first.width >= 1200 ? first : undefined;
   const s = sessions[week.id];
   const e = week.entry;
   const intro = e.introduction.trim();
-  const body = paragraphs(e.description);
+  // The description, with photos set between its paragraphs. A paragraph that is only
+  // "[photo 3]" or "[photos 2, 5]" places those photos (numbered as in the week's folder) right
+  // there. Without any such line, one figure follows each paragraph in folder order: a wide photo
+  // alone, a tall one paired with the next. Photos not placed go in the strip below.
+  // A paragraph starting with "> " is a pull quote; a line starting with "— " under it says who said it.
+  // "[disc]" or "[disc D]" places the DISC chart (see components/chapter/disc.tsx).
+  type Block = { text: string } | { photos: JournalPhoto[] } | { quote: string; cite?: string } | { disc: true; mine?: string };
+  const blocks: Block[] = paragraphs(e.description).map((text) => {
+    if (text.startsWith("> ")) {
+      const lines = text.slice(2).split("\n");
+      const c = lines.findIndex((l) => l.startsWith("— "));
+      return c > 0 ? { quote: lines.slice(0, c).join(" "), cite: lines[c].slice(2) } : { quote: lines.join(" ") };
+    }
+    const d = text.match(DISC_MARK);
+    if (d) return { disc: true as const, mine: d[1]?.toUpperCase() };
+    const m = text.match(PHOTO_MARK);
+    if (!m) return { text };
+    return { photos: m[1].split(/[\s,]+/).filter(Boolean).map((n) => week.photos[Number(n) - 1]).filter(Boolean) };
+  });
+  const marked = blocks.some((b) => "photos" in b);
+  const pool = marked ? [] : cover ? week.photos.slice(1) : week.photos;
+  const groups: JournalPhoto[][] = [];
+  for (let i = 0; i < pool.length; ) {
+    const a = pool[i];
+    const b = pool[i + 1];
+    if (a.orientation !== "landscape" && b) {
+      groups.push([a, b]);
+      i += 2;
+    } else {
+      groups.push([a]);
+      i += 1;
+    }
+  }
+  const auto = groups.slice(0, Math.min(blocks.length, 4));
+  let t = 0;
+  const body: Block[] = [];
+  for (const b of blocks) {
+    if ("photos" in b) {
+      if (b.photos.length) body.push(b);
+      continue;
+    }
+    if ("quote" in b || "disc" in b) {
+      body.push(b);
+      continue;
+    }
+    body.push(b);
+    if (auto[t]) body.push({ photos: auto[t] });
+    t += 1;
+  }
+  const placed = new Set(body.flatMap((b) => ("photos" in b ? b.photos.map((p) => p.src) : [])));
+  const rest = week.photos.filter((p) => p !== cover && !placed.has(p.src));
+  const inline = body.filter((b) => "photos" in b);
   const notes = [
     { label: "What we did", items: e.activities },
     { label: "What we learned", items: e.learnings },
@@ -64,7 +130,7 @@ export function Chapter({ week, next, titleAs = "h2", project }: Props) {
               {intro && (
                 <div className="opener-note" aria-hidden="true">
                   <p className="opener-note-h">[{week.label}]</p>
-                  <p>{intro}</p>
+                  <p>{plain(intro)}</p>
                 </div>
               )}
             </>
@@ -103,78 +169,21 @@ export function Chapter({ week, next, titleAs = "h2", project }: Props) {
 
       <article className="sheet" aria-label={`${week.label}: ${week.heading}`}>
         <div className="wrap sheet-grid">
-          <div className="prose">
-            {intro && <p className="lead">{intro}</p>}
-            {body.map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
-
-            {week.covered.length > 0 && (
-              <>
-                <h3 className="h3">What the class covered</h3>
-                <ol className="covered">
-                  {week.covered.map((c) => (
-                    <li key={c}>{c}</li>
-                  ))}
-                </ol>
-              </>
-            )}
-
-            {notes.length > 0 ? (
-              <>
-                <h3 className="h3">In our words</h3>
-                <div className="notes-grid">
-                  {notes.map((n) => (
-                    <div key={n.label}>
-                      <h4 className="mono">{n.label}</h4>
-                      <ul>
-                        {n.items.filter((i) => i.trim()).map((i) => (
-                          <li key={i}>{i}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-              </>
-            ) : (
-              showSlots && (
-                <>
-                  <h3 className="h3">In our words</h3>
-                  <div className="slot">
-                    <span className="slot-tag mono">Team D01 writes this part</span>
-                    <p className="slot-path">data/weeks.ts → week {week.id} → activities, learnings, challenges, results</p>
-                    <div className="sk" style={{ width: "92%" }} />
-                    <div className="sk" style={{ width: "84%" }} />
-                    <div className="sk" style={{ width: "56%" }} />
-                  </div>
-                </>
-              )
-            )}
-
-            {project && (
-              <div className="callout">
-                <div>
-                  <p className="mono muted" style={{ margin: 0 }}>
-                    The project
-                  </p>
-                  <h3 className="h3" style={{ marginTop: 8 }}>
-                    {project.title}
-                  </h3>
-                  <p>{project.text}</p>
-                </div>
-                <Link href={project.href} className="btn btn-quiet">
-                  Read the brief <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-            )}
-          </div>
-
-          <aside className="rail" aria-label={`${week.label} facts`}>
-            <div className="rail-head mono">
+          <header className="sheet-head">
+            <div className="sheet-num" aria-hidden="true">
+              {pad(week.id)}
+            </div>
+            {e.sticker && <Sticker id={week.id} text={e.sticker} />}
+            <p className="sheet-kick mono">
               <span className="swatch" />
               {week.label}
+              {week.dateLabel && <span>· {week.dateLabel}</span>}
               {week.upcoming && <span className="muted">· coming up</span>}
-            </div>
+            </p>
+            {intro && <p className="lead">{accent(intro)}</p>}
+          </header>
+
+          <aside className="rail" aria-label={`${week.label} facts`}>
             <dl>
               {week.dateLabel && (
                 <div>
@@ -236,12 +245,108 @@ export function Chapter({ week, next, titleAs = "h2", project }: Props) {
               )}
             </dl>
           </aside>
+
+          <div className="prose">
+            {body.map((b, i) =>
+              "text" in b ? (
+                <p key={i}>{b.text}</p>
+              ) : "disc" in b ? (
+                <DiscChart key={i} mine={b.mine} weekId={week.id} />
+              ) : "quote" in b ? (
+                <blockquote key={i} className="pull">
+                  <p>{b.quote}</p>
+                  {b.cite && <cite>{b.cite}</cite>}
+                </blockquote>
+              ) : (
+                <Figure key={i} photos={b.photos} week={week} n={inline.indexOf(b)} beside={!!body[i + 1] && "text" in body[i + 1]} />
+              ),
+            )}
+
+            {week.covered.length > 0 && (
+              <>
+                <h3 className="h3">What the class covered</h3>
+                <ol className="covered">
+                  {week.covered.map((c) => (
+                    <li key={c}>{c}</li>
+                  ))}
+                </ol>
+              </>
+            )}
+
+            {notes.length > 0 ? (
+              <>
+                <h3 className="h3">In our words</h3>
+                <div className="notes-grid">
+                  {notes.map((n) => (
+                    <div key={n.label}>
+                      <h4 className="mono">{n.label}</h4>
+                      <ul>
+                        {n.items.filter((i) => i.trim()).map((i) => (
+                          <li key={i}>{i}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </>
+            ) : (
+              showSlots && (
+                <>
+                  <h3 className="h3">In our words</h3>
+                  <div className="slot">
+                    <span className="slot-tag mono">Team D01 writes this part</span>
+                    <p className="slot-path">data/weeks.ts → week {week.id} → activities, learnings, challenges, results</p>
+                    <div className="sk" style={{ width: "92%" }} />
+                    <div className="sk" style={{ width: "84%" }} />
+                    <div className="sk" style={{ width: "56%" }} />
+                  </div>
+                </>
+              )
+            )}
+
+            {e.link && (
+              <div className="callout">
+                <div>
+                  <p className="mono muted" style={{ margin: 0 }}>
+                    {e.link.kicker}
+                  </p>
+                  <h3 className="h3" style={{ marginTop: 8 }}>
+                    {e.link.title}
+                  </h3>
+                  <p>{e.link.text}</p>
+                </div>
+                <a href={e.link.href} className="btn btn-quiet" target="_blank" rel="noreferrer">
+                  {e.link.cta} <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            )}
+
+            {project && (
+              <div className="callout">
+                <div>
+                  <p className="mono muted" style={{ margin: 0 }}>
+                    The project
+                  </p>
+                  <h3 className="h3" style={{ marginTop: 8 }}>
+                    {project.title}
+                  </h3>
+                  <p>{project.text}</p>
+                </div>
+                <Link href={project.href} className="btn btn-quiet">
+                  Read the brief <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            )}
+          </div>
+
         </div>
+
+        {week.deck && <SlideDeck id={`${week.slug}-deck`} deck={week.deck} />}
 
         <PhotoStrip
           id={`${week.slug}-photos`}
-          title={`${week.label} in pictures`}
-          photos={week.photos.map((p) => ({ src: p.src, width: p.width, height: p.height, alt: p.alt, caption: p.caption }))}
+          title={inline.length ? `More from ${week.label}` : `${week.label} in pictures`}
+          photos={rest.map((p) => ({ src: p.src, width: p.width, height: p.height, alt: p.alt, caption: p.caption }))}
           emptyPaths={showSlots && week.photos.length === 0 ? [1, 2, 3].map((n) => `public/images/weeks/${week.slug}/${pad(n)}.jpg`) : []}
         />
       </article>
@@ -278,4 +383,90 @@ export function nextLinkFor(week: JournalWeek | undefined, fallback: NextLink): 
     sub: week.headingIsTopic ? week.subtitle : week.topic,
     colour: weekColour(week.id),
   };
+}
+
+/** One or two photos set between paragraphs. Two photos share one height, each at its own width. */
+/** Photos set between paragraphs.
+ *  - Two photos sit in an engineering-drawing frame: dimension lines, and a title block
+ *    with the caption (or the file name), a drawing number made of the week and photo number.
+ *  - One photo is a printed photo taped to the page, tilted a little, with a handwritten caption.
+ *    It is never wider than its own pixels, so small slides and screenshots stay sharp. */
+function Figure({ photos, week, n, beside }: { photos: JournalPhoto[]; week: JournalWeek; n: number; beside: boolean }) {
+  if (photos.length === 1) return <Print photo={photos[0]} week={week} n={n} beside={beside} />;
+  const ratios = photos.map((p) => p.width / p.height);
+  const sum = ratios.reduce((a, b) => a + b, 0);
+  const title = [...new Set(photos.map((p) => p.caption || nameOf(p.src)))].join(" · ");
+  const first = week.photos.indexOf(photos[0]) + 1;
+  return (
+    <figure className="fig fig-dwg">
+      <div className="dwg-dimx" aria-hidden="true">
+        <span>
+          {photos.length} photos{week.dateLabel ? ` · ${week.dateLabel}` : ""}
+        </span>
+      </div>
+      <div className="dwg-dimy" aria-hidden="true">
+        <span>{week.label}</span>
+      </div>
+      <div className="dwg-frame">
+        <div className="dwg-row" style={{ aspectRatio: `${sum} / 1` }}>
+          {photos.map((p, i) => (
+            <div key={p.src} className="dwg-cell" style={{ flex: `${ratios[i]} 1 0` }}>
+              <Image src={p.src} alt={p.alt} fill sizes={`(max-width: 900px) ${Math.round((100 * ratios[i]) / sum)}vw, ${Math.round((880 * ratios[i]) / sum)}px`} />
+            </div>
+          ))}
+        </div>
+      </div>
+      <figcaption className="dwg-block mono">
+        <div className="dwg-title">
+          <em>Title</em>
+          {title}
+        </div>
+        <div>
+          <em>Dwg no.</em>W{pad(week.id)}-{pad(first)}
+        </div>
+        <div className="dwg-scale">
+          <em>Scale</em>1 : 1
+        </div>
+        <div>
+          <em>Drawn</em>D01
+        </div>
+      </figcaption>
+    </figure>
+  );
+}
+
+/** beside: a paragraph follows, so the print sits to its right on wide screens. */
+function Print({ photo, week, n, beside }: { photo: JournalPhoto; week: JournalWeek; n: number; beside: boolean }) {
+  const r = photo.width / photo.height;
+  const w = Math.min(photo.width, r > 1.15 ? 560 : r < 0.87 ? 380 : 460);
+  const left = n % 2 === 1;
+  return (
+    <figure className={`fig fig-print ${beside ? "is-beside" : left ? "is-left" : "is-right"}`} style={{ "--w": `${w + 28}px`, "--rot": `${left ? -2 : 2.4}deg` } as CSSProperties}>
+      <span className="print-tape" aria-hidden="true" />
+      <div className="print-img" style={{ aspectRatio: `${photo.width} / ${photo.height}` }}>
+        <Image src={photo.src} alt={photo.alt} fill sizes={`(max-width: 700px) 90vw, ${w}px`} />
+      </div>
+      <figcaption className="print-cap">{photo.caption || `${nameOf(photo.src)}, ${week.label.toLowerCase()}`}</figcaption>
+    </figure>
+  );
+}
+
+/** The round orange sticker at the top of a week; the ring of text turns slowly. */
+function Sticker({ id, text }: { id: number; text: string }) {
+  return (
+    <div className="sticker" aria-hidden="true">
+      <svg className="sticker-ring" viewBox="0 0 160 160">
+        <defs>
+          <path id={`ring-${id}`} d="M80,80 m-63,0 a63,63 0 1,1 126,0 a63,63 0 1,1 -126,0" />
+        </defs>
+        <text textLength="392" lengthAdjust="spacing">
+          <textPath href={`#ring-${id}`}>CPE102 VIEWBOOK · TEAM D01 · KMUTT 2569 · </textPath>
+        </text>
+      </svg>
+      <div className="sticker-in">
+        <b>W{pad(id)}</b>
+        <span>{text}</span>
+      </div>
+    </div>
+  );
 }

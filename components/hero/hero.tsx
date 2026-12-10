@@ -11,7 +11,7 @@ const surname = (name?: string) => name?.split(",")[0].trim().split(" ").pop() ?
 
 /**
  * First screen: the particle Spacer (the Week 3 part) fills the screen and follows the cursor;
- * on top sits a thin layer — topic chips and the 16 weeks on the left, the course in short on the right.
+ * on top sits a thin layer — topic chips and the 15 weeks on the left, the course in short on the right.
  */
 export function Hero({ weeks }: { weeks: JournalWeek[] }) {
   return (
@@ -60,12 +60,12 @@ export function Hero({ weeks }: { weeks: JournalWeek[] }) {
         </HeroWeeks>
 
         <div className="hero-about">
-          <h1>Sixteen weeks to think like an engineer</h1>
+          <h1>Fifteen weeks to think like an engineer</h1>
           <div className="blk">
             <h2>[course]</h2>
             <p>
               CPE102 Engineering Exploration, Department of Computer Engineering, KMUTT. Hands-on labs in room CPE 1114,
-              6 August to 14 December 2026.
+              6 August to 11 December 2026.
             </p>
           </div>
           <div className="blk opt">
@@ -88,7 +88,7 @@ export function Hero({ weeks }: { weeks: JournalWeek[] }) {
           <div className="blk">
             <h2>[start]</h2>
             <a href="#week-01">Week 01 → What Engineers Do?</a>
-            <a href="#schedule">Schedule → all 16 weeks</a>
+            <a href="#schedule">Schedule → all 15 weeks</a>
             <a href="#projects">Projects → the robot and the final project</a>
           </div>
         </div>

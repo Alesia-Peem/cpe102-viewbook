@@ -1,6 +1,6 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import { Anuphan, Geist, Geist_Mono } from "next/font/google";
+import { Anuphan, Caveat, Geist, Geist_Mono } from "next/font/google";
 import { site } from "@/content/site";
 import { getJournalWeeks } from "@/lib/journal";
 import { weekColour } from "@/content/week-colours";
@@ -12,12 +12,14 @@ import { PageMotion } from "@/components/motion/page-motion";
 const sans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 // Thai text only: fetched by the browser only when a page contains Thai characters.
+// Handwriting for the captions on printed photos.
+const hand = Caveat({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-hand", display: "swap" });
 const thai = Anuphan({ subsets: ["thai"], variable: "--font-thai", display: "swap", preload: false });
 
 const siteTitle = `${site.courseCode} Viewbook · ${site.courseName}`;
 const description =
   site.tagline ||
-  `${site.courseCode} ${site.courseName}, KMUTT Computer Engineering, week by week: what each of the 16 weeks taught, the two team projects, and what ${site.groupName} made of it.`;
+  `${site.courseCode} ${site.courseName}, KMUTT Computer Engineering, week by week: what each of the 15 weeks taught, the two team projects, and what ${site.groupName} made of it.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.siteUrl),
@@ -41,7 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   }));
 
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable} ${thai.variable}`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable} ${hand.variable} ${thai.variable}`}>
       <body>
         <a href="#main" className="skip">
           Skip to content
