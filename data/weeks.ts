@@ -438,16 +438,25 @@ As for us, group D01 played VALORANT and went out in that best-of-one first roun
   {
     ...empty(15),
     // Upcoming (11 December 2026). Exam post of 6 Dec and "CPE102_Exam_rules.pdf" (study guide EX-01 to EX-05).
+    // Tone after the A04 CPE101 viewbook the team sent as a reference ("Final week has come to the town!").
     sticker: "Final boss",
-    introduction: `The *final boss*: the CPE102 final exam, and the final version of this Viewbook.`,
-    description: `The final exam is on Friday 11 December, 9:00 to 12:00 (be there by 8:30), in SCL216, the Slope600 room in the Fundamental Science Laboratory Building (N7). It is worth 20% of the grade and has 250 points: 190 base points plus 60 bonus. Aj. Jumpol's only hint: it “covers everything we teach and everything we don't teach”. No pressure.
+    introduction: `The *final boss*: one exam that covers everything we were taught, and everything we weren't.`,
+    description: `Final week has come to town. The CPE102 final exam is on Friday 11 December, 9:00 to 12:00 (be there by 8:30), in SCL216, the Slope600 room in the Fundamental Science Laboratory Building (N7). It is worth 20% of the grade: 250 points, 190 base plus 60 bonus.
+
+Then Aj. Jumpol dropped the only hint we got.
 
 > It covers everything we teach and everything we don't teach.
 — Aj. Jumpol
 
-Printed paper, printed slides and the textbook are allowed, but no electronic devices at all — phones, laptops and smart watches stay off and away. The university's exam rules apply too: wear the uniform, put your student ID card on the desk, write your name, student ID, section and faculty on every page, and don't leave in the first 60 minutes. More than 15 minutes late means asking permission to enter; after 60 minutes, you are out.
+“Everything we teach” is already a lot. Fifteen weeks of it: the seven steps of engineering design, RACI and DISC, third-angle projection and Onshape, PWM on the ESP32, HSV masks and contours, tokens and the Transformer, setup() and loop() on the POP-168, a game in Unity, the CIA triad, and Apache and MariaDB on Kali Linux. Okay. We can study that.
 
-The same week is the deadline for the final Viewbook — this website — worth 15% of the grade and holding everything we learned this semester, one week at a time.`,
+“Everything we don't teach” is the scary part. You can't make flashcards for a lecture that never happened, and no one knows what is hiding in those 60 bonus points. Lowkey terrifying. So we went with the only plan that makes sense: print everything. Printed paper, printed slides and the textbook are all allowed in the room, so our bags are about to get very heavy.
+
+[photo 1]
+
+What is not allowed: anything electronic. Phones, laptops and smart watches stay off and away. The university's exam rules apply too: wear the uniform, put your student ID card on the desk, write your name, student ID, section and faculty on every page, and don't leave in the first 60 minutes. More than 15 minutes late means asking permission to enter; after 60 minutes, you are out.
+
+The same week, the final Viewbook — this website — is due, worth 15% of the grade. So if you are reading this, at least one of the two bosses is down.`,
     captions: ["Printed slides, ready for the exam — printed paper is allowed"],
   },
 ];

@@ -52,7 +52,7 @@ export const projectContent: ProjectContent = {
 
   /** Team D01. Add or remove members. Empty photo → public/images/team/member-1.jpg, member-2.jpg … */
   team: [
-    { name: "Chanavee Pimprong", detail: "Top · 69070503412", photo: "" },
+    { name: "Chanavee Pimprong", detail: "Top · 69070503412", photo: "/images/team/chanavee.jpg" },
     { name: "Purinat Yothinwat", detail: "Peem · 69070503437", photo: "/images/team/purinat.jpg" },
     { name: "Sirapob Techatipagorn", detail: "Geetong · 69070503449", photo: "/images/team/sirapob.jpg" },
     { name: "Arkkarawin Rujiprach", detail: "Z · 69070503454", photo: "/images/team/arkkarawin.jpg" },
